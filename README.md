@@ -19,6 +19,7 @@ For GitHub Pages, serve `index.html`, `style.css`, `script.js` and the entire `a
 
 - Update the Chinese fallback markup and the corresponding `zh` and `en` strings in `index.html` together. The `data-i18n`, `data-alt` and `data-label` attributes reference text, image descriptions and accessible labels.
 - Keep the section IDs stable so existing bookmarks work. The research navigation link includes both `#research` and `#research-work`.
+- When changing `style.css` or `script.js`, update its `?v=` value in `index.html` to the first ten characters of the corresponding line from `git hash-object style.css script.js`. This keeps returning visitors from loading stale files.
 - Replace `assets/cv.pdf` and update the version query on both CV links when the résumé changes.
 - To add a screenshot, place the file in `assets/` and copy a `.preview` link inside the relevant `.slides` element. Update the image dimensions, accessible description and fallback counter. The script reads the gallery length from the markup.
 - Theme colors, font stacks and layout spacing are defined in `style.css`. The Chinese display font is a subset of Noto Serif SC for the current headings. Other characters fall back to local serif fonts.
