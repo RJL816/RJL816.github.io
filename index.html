@@ -3,579 +3,391 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Jialun Ren - Personal Academic Homepage. Computer Vision, Continual Learning, YOLO.">
+    <meta name="description" content="任佳伦 Jialun Ren | 华北电力大学计算机学院 · 知识图谱 (KG) 与时序知识图谱 (TKG) · Knowledge Graphs and Temporal Knowledge Graphs">
     <title>任佳伦 | 个人主页</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Long+Cang&family=Caveat:wght@500;600&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+    <link rel="icon" href="assets/avatar.jpg">
     <link rel="stylesheet" href="style.css">
-    <!--
-    ============================================================
-    任佳伦 Jialun Ren · 个人学术主页
-    设计概念 "学习痕迹 · TRACES & ANCHORS"：
-    以工程图纸(蓝图)美学为骨架，以红色铅笔批注为手迹，
-    呼应本人研究方向 —— 学习痕迹汇聚为锚点 (TAPC)。
-    支持中英文切换 · 纯 HTML/CSS/JS · GitHub Pages 部署
-    请搜索 "TODO" 找到需要替换的个人信息
-    ============================================================
-    -->
+    <script>
+        try {
+            const theme = localStorage.getItem('theme');
+            if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
+        } catch { /* Use the system theme when storage is disabled. */ }
+    </script>
 </head>
 <body>
-
-    <!-- Scroll progress trace -->
-    <div id="progress" aria-hidden="true"></div>
-
-    <!-- ==================== Navigation ==================== -->
-    <nav id="navbar">
-        <div class="nav-inner">
-            <a href="#hero" class="nav-logo">任佳伦<span class="logo-sep">/</span><span class="logo-mono">JL·2026</span></a>
+    <nav id="navbar" aria-label="主导航" data-label="nav-title">
+        <div class="container nav-inner">
+            <a href="#hero" class="nav-logo">
+                <img src="assets/avatar.jpg" alt="" width="38" height="38">
+                <span lang="zh-CN">任佳伦</span>
+            </a>
             <div class="nav-right">
                 <ul id="nav-links" class="nav-links">
                     <li><a href="#about" data-i18n="nav-about">关于我</a></li>
-                    <li><a href="#research-work" data-i18n="nav-research">科研工作</a></li>
+                    <li><a href="#research" data-i18n="nav-research">科研工作</a></li>
                     <li><a href="#project" data-i18n="nav-project">项目经历</a></li>
                     <li><a href="#publications" data-i18n="nav-publications">论文成果</a></li>
                     <li><a href="#awards" data-i18n="nav-awards">获奖荣誉</a></li>
                     <li><a href="#skills" data-i18n="nav-skills">专业技能</a></li>
                     <li><a href="#contact" data-i18n="nav-contact">联系方式</a></li>
                 </ul>
-                <button id="lang-toggle" class="lang-toggle" aria-label="切换语言 / Switch language" title="中 / EN">
-                    <span class="lang-zh">中</span>
-                    <span class="lang-en">EN</span>
+                <button type="button" id="lang-toggle" aria-label="中 / EN · 切换语言 / Switch language">
+                    <svg class="icon" aria-hidden="true"><use href="#i-world"></use></svg>
+                    <span lang="zh-CN" class="lang-zh">中</span><span>/</span><span lang="en" class="lang-en">EN</span>
                 </button>
-                <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">
-                    <span></span><span></span><span></span>
+                <button type="button" id="theme-toggle" class="icon-button" aria-label="切换深色模式" data-label="nav-theme">
+                    <svg class="icon" aria-hidden="true"><use href="#i-moon"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg>
+                </button>
+                <button type="button" id="menu-toggle" class="icon-button" aria-controls="nav-links" aria-expanded="false" aria-label="导航菜单" data-label="nav-menu">
+                    <svg class="icon" aria-hidden="true"><use href="#i-menu-2"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
                 </button>
             </div>
         </div>
     </nav>
 
-    <!-- Anchor rail (traces of the page) -->
-    <nav class="rail" id="rail" aria-label="Section anchors"></nav>
-
-    <!-- ==================== Hero ==================== -->
     <header id="hero">
-        <!-- drafting grid -->
-        <div class="hero-grid" aria-hidden="true"></div>
-        <!-- registration crosses -->
-        <span class="hero-cross c1" aria-hidden="true">+</span>
-        <span class="hero-cross c2" aria-hidden="true">+</span>
-        <span class="hero-cross c3" aria-hidden="true">+</span>
-        <span class="hero-cross c4" aria-hidden="true">+</span>
-        <!-- converging traces -->
-        <svg class="hero-trace" viewBox="0 0 900 300" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-            <path d="M-20 210 C 140 150 300 250 470 190 C 610 140 700 168 756 152"/>
-            <path d="M-20 90 C 160 150 320 60 480 110 C 610 150 700 132 754 150"/>
-            <path d="M-20 150 C 130 180 300 80 460 150 C 590 200 690 158 752 150"/>
-            <text x="26" y="252" class="t-text">学习痕迹 TRACES</text>
-        </svg>
-        <!-- compass rings behind the avatar -->
-        <div class="hero-rings" aria-hidden="true">
-            <i class="ring-a"></i>
-            <i class="ring-b"></i>
-            <i class="ring-c">+</i>
-        </div>
-
         <div class="container">
-            <div class="hero-inner">
-                <div class="hero-text">
-                    <p class="hero-kicker" data-i18n="hero-affiliation">华北电力大学 · 计算机学院</p>
-                    <h1 class="hero-name" data-echo="任佳伦">任佳<span class="circle">伦</span></h1>
-                    <p class="hero-name-en">Jialun Ren <span class="hero-code">JL·2026</span></p>
-                    <p class="hero-identity" data-i18n="hero-identity">计算机科学与技术 · 本科生</p>
-                    <div class="hero-tags">
-                        <span class="tag tag-primary">Computer Vision</span>
-                        <span class="tag tag-primary">Continual Learning</span>
-                        <span class="tag tag-primary">Object Detection</span>
-                    </div>
-                    <div class="hero-actions">
-                        <a href="assets/cv.pdf?v=20260820" class="btn-primary" target="_blank">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                            <span data-i18n="btn-cv">查看简历</span>
-                        </a>
-                        <a href="https://github.com/RJL816" class="btn-ghost" target="_blank" rel="noopener">
-                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-                            <span>GitHub</span>
-                        </a>
-                        <a href="mailto:renjl323@163.com" class="btn-ghost">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                            <span data-i18n="btn-email">联系我</span>
-                        </a>
-                    </div>
-                    <p class="hand-note hero-note" data-i18n="hero-note">保研准备中 · 期待与导师联系 ↝</p>
-                </div>
-                <div class="hero-aside">
-                    <div class="avatar-wrap">
-                        <span class="avatar-ring" aria-hidden="true"></span>
-                        <img class="avatar-img" src="assets/avatar.jpg" alt="任佳伦 · Jialun Ren">
-                        <span class="dim dim-r" aria-hidden="true">R 120</span>
-                        <span class="dim dim-phi" aria-hidden="true">φ 250</span>
-                        <span class="avatar-seal" aria-hidden="true">任</span>
-                    </div>
-                    <p class="avatar-caption" aria-hidden="true">FIG. A — PORTRAIT · 头像</p>
-                    <div class="nameplate tick">
-                        <p class="np-title">铭牌 · NAMEPLATE</p>
-                        <div class="np-row"><span class="np-k">MODEL</span><span class="np-v">RJL-2026</span></div>
-                        <div class="np-row"><span class="np-k">SPEC</span><span class="np-v">CS · UG</span></div>
-                        <div class="np-row"><span class="np-k">ORIGIN</span><span class="np-v" data-i18n="plate-origin">华北电力大学</span></div>
-                        <div class="np-row"><span class="np-k">STATUS</span><span class="np-v np-v-red" data-i18n="plate-status">保研准备中</span></div>
-                        <div class="np-tags" role="list">
-                            <span role="listitem" data-i18n="sidecard-hobby1">喜欢画画</span>
-                            <span role="listitem" data-i18n="sidecard-hobby2">热爱运动</span>
-                            <span role="listitem" data-i18n="sidecard-hobby3">动手能力强</span>
-                            <span role="listitem" data-i18n="sidecard-hobby4">爱钻研</span>
-                        </div>
-                    </div>
-                </div>
+            <p class="hero-kicker" data-i18n="hero-affiliation">华北电力大学 · 计算机学院</p>
+            <h1 class="hero-name">
+                <span class="name-zh" lang="zh-CN">任佳伦<span class="seal" aria-hidden="true">任</span></span>
+                <span class="name-en" lang="en">Jialun Ren</span>
+            </h1>
+            <p class="hero-identity"><svg class="icon" aria-hidden="true"><use href="#i-school"></use></svg><span data-i18n="hero-identity">计算机科学与技术 · 本科生</span></p>
+            <a class="hero-topics" href="#research">
+                <svg class="icon" aria-hidden="true"><use href="#i-topology-star-3"></use></svg>
+                <span><span data-i18n="hero-kg">知识图谱 (KG)</span> <span class="separator" aria-hidden="true">·</span> <span data-i18n="hero-tkg">时序知识图谱 (TKG)</span></span>
+            </a>
+            <div class="hero-actions">
+                <a class="button primary" href="assets/cv.pdf?v=20260820" target="_blank" rel="noopener">
+                    <svg class="icon" aria-hidden="true"><use href="#i-file-text"></use></svg><span data-i18n="btn-cv">查看简历</span>
+                </a>
+                <a class="button" href="https://github.com/RJL816" target="_blank" rel="noopener">
+                    <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>GitHub
+                </a>
+                <a class="button" href="mailto:renjl323@163.com">
+                    <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg><span data-i18n="btn-email">联系我</span>
+                </a>
             </div>
         </div>
-        <div class="hero-scroll" aria-hidden="true">SCROLL<span></span></div>
+        <img class="hero-graph" src="assets/graph-traces.webp" width="1536" height="1024" fetchpriority="high" alt="">
     </header>
 
-    <!-- ==================== Marquee tape ==================== -->
-    <div class="marquee" aria-hidden="true">
-        <div class="marquee-track">
-            <div class="m-group">
-                <span class="m-item"><b>持续学习</b> CONTINUAL LEARNING</span><i class="m-sep">+</i>
-                <span class="m-item"><b>灾难性遗忘</b> CATASTROPHIC FORGETTING</span><i class="m-sep">+</i>
-                <span class="m-item"><b>目标检测</b> OBJECT DETECTION</span><i class="m-sep">+</i>
-                <span class="m-item"><b>YOLO 改进</b> YOLO IMPROVEMENT</span><i class="m-sep">+</i>
-                <span class="m-item"><b>类增量学习</b> CLASS-INCREMENTAL LEARNING</span><i class="m-sep">+</i>
-                <span class="m-item"><b>多传感器融合</b> MULTI-SENSOR FUSION</span><i class="m-sep">+</i>
-                <span class="m-item"><b>全栈开发</b> FULL-STACK DEVELOPMENT</span><i class="m-sep">+</i>
-                <span class="m-item"><b>保研进行中</b> SEEKING ADVISOR</span><i class="m-sep">+</i>
-            </div>
-            <div class="m-group">
-                <span class="m-item"><b>持续学习</b> CONTINUAL LEARNING</span><i class="m-sep">+</i>
-                <span class="m-item"><b>灾难性遗忘</b> CATASTROPHIC FORGETTING</span><i class="m-sep">+</i>
-                <span class="m-item"><b>目标检测</b> OBJECT DETECTION</span><i class="m-sep">+</i>
-                <span class="m-item"><b>YOLO 改进</b> YOLO IMPROVEMENT</span><i class="m-sep">+</i>
-                <span class="m-item"><b>类增量学习</b> CLASS-INCREMENTAL LEARNING</span><i class="m-sep">+</i>
-                <span class="m-item"><b>多传感器融合</b> MULTI-SENSOR FUSION</span><i class="m-sep">+</i>
-                <span class="m-item"><b>全栈开发</b> FULL-STACK DEVELOPMENT</span><i class="m-sep">+</i>
-                <span class="m-item"><b>保研进行中</b> SEEKING ADVISOR</span><i class="m-sep">+</i>
-            </div>
-        </div>
-    </div>
-
     <main>
-
-    <!-- ==================== About ==================== -->
     <section id="about" class="section">
         <div class="container">
-            <div class="section-head reveal">
-                <span class="section-index">01</span>
-                <div class="section-titles">
-                    <h2 class="section-title" data-i18n="about-heading">关于我</h2>
-                    <span class="section-overline" data-i18n="overline-about">About</span>
-                </div>
-                <span class="section-rule" aria-hidden="true"></span>
+            <div class="section-head">
+                <h2 class="section-title" data-i18n="about-heading">关于我</h2>
+                <span class="section-en" lang="en" aria-hidden="true">About Me</span>
             </div>
-            <div class="about-body reveal">
-                <p data-i18n="about-p1">我是<strong>华北电力大学</strong><strong>计算机科学与技术</strong>专业的本科生（GPA 90.70/100，专业排名 5/100），现正积极准备<strong>保研/夏令营</strong>申请，期待与有意向的导师建立联系，在计算机领域继续深造。</p>
-                <p data-i18n="about-p2">我本科期间的研究方向聚焦<strong>图像领域的持续学习</strong>——在科研期间阅读了许多经典文献，在老师的指导下受人类记忆机制启发，探索轻量级的抗灾难性遗忘方法，相关论文正在撰写中。</p>
-                <p data-i18n="about-p3">在工程实践方面，我具备扎实的编程基础（Python / C++ / JavaScript）和深度学习框架（PyTorch）使用经验，能够独立完成从数据处理、模型训练到系统部署的全流程开发。主导开发的"云视智盔"系统，通过引入动态形变感知重采样模块与改进损失函数，显著提升了复杂场景下的检测精度。</p>
-                <div class="about-spec">
-                    <div class="spec-row">
-                        <span class="spec-k" data-i18n="stat1-label">GPA</span>
-                        <span class="spec-v">90.70<sup>/100</sup></span>
-                    </div>
-                    <div class="spec-row">
-                        <span class="spec-k" data-i18n="stat2-label">专业排名</span>
-                        <span class="spec-v">5<sup>/100</sup></span>
-                    </div>
-                    <div class="spec-row">
-                        <span class="spec-k" data-i18n="stat3-label">荣誉奖项</span>
-                        <span class="spec-v">10<sup>+</sup></span>
-                    </div>
+            <div class="about-body">
+                <div class="bio">
+                    <p data-i18n="about-p1">我是<strong>华北电力大学</strong>计算机科学与技术专业的本科生，目前的研究方向是<strong>知识图谱（KG）</strong>和<strong>时序知识图谱（TKG）</strong>。</p>
+                    <p data-i18n="about-p2">此前，我在导师的指导下研究视觉模型的持续学习，探索如何减轻灾难性遗忘。在工程实践中，我主导开发了头盔佩戴检测系统“云视智盔”，也独立开发了拾序和 Paper Insight。</p>
+                    <p><span data-i18n="about-personal">学习之余，我喜欢画画、运动，也喜欢动手做些小项目。</span> <span data-i18n="about-p3">我正在准备保研和夏令营申请，期待与相关方向的导师交流。</span></p>
                 </div>
-                <p class="hand-note about-note" data-i18n="about-note">✎ 数据截至 2026.08 · 持续更新中</p>
+                <aside class="facts">
+                    <dl class="stats">
+                        <div class="stat">
+                            <dt>
+                                <svg class="icon" aria-hidden="true"><use href="#i-book-2"></use></svg>
+                                <span data-i18n="stat1-label">GPA</span>
+                            </dt>
+                            <dd>90.70<span>/100</span></dd>
+                        </div>
+                        <div class="stat">
+                            <dt>
+                                <svg class="icon" aria-hidden="true"><use href="#i-chart-bar"></use></svg>
+                                <span data-i18n="stat2-label">专业排名</span>
+                            </dt>
+                            <dd>5<span>/100</span></dd>
+                        </div>
+                        <div class="stat">
+                            <dt>
+                                <svg class="icon" aria-hidden="true"><use href="#i-trophy"></use></svg>
+                                <span data-i18n="stat3-label">荣誉奖项</span>
+                            </dt>
+                            <dd>10<span>+</span></dd>
+                        </div>
+                    </dl>
+                    <p class="note" data-i18n="about-note">数据截至 2026 年 8 月</p>
+                </aside>
             </div>
         </div>
     </section>
 
-    <!-- ==================== Research Interests ==================== -->
     <section id="research" class="section">
         <div class="container">
-            <div class="section-head reveal">
-                <span class="section-index">02</span>
-                <div class="section-titles">
-                    <h2 class="section-title" data-i18n="research-heading">研究方向</h2>
-                    <span class="section-overline" data-i18n="overline-research">Research</span>
-                </div>
-                <span class="section-rule" aria-hidden="true"></span>
+            <div class="section-head">
+                <h2 class="section-title" data-i18n="research-heading">研究方向</h2>
+                <span class="section-en" lang="en" aria-hidden="true">Research Interests</span>
             </div>
-            <div class="research-grid">
-                <article class="research-item tick reveal">
-                    <div class="ri-top">
-                        <span class="ri-index">R-01</span>
-                        <span class="ri-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17 C 7 7 10 21 15 11 C 17 7 19 9 20 8"/><rect x="18.5" y="5.5" width="4.5" height="4.5"/><path d="M18.5 5.5 L23 10"/></svg>
-                        </span>
+            <div class="interests">
+                <article class="interest">
+                    <svg class="icon" aria-hidden="true"><use href="#i-topology-star-3"></use></svg>
+                    <div>
+                        <h3><span data-i18n="kg-title">知识图谱</span> <span class="abbreviation">KG</span></h3>
+                        <p data-i18n="kg-summary">以实体为节点、关系为边，用图结构组织相互关联的事实。</p>
                     </div>
-                    <h3 data-i18n="research-cl-title">持续学习</h3>
-                    <p data-i18n="research-cl-desc">研究视觉模型在连续任务流中的灾难性遗忘问题，主要聚焦 Class-IL 类增量学习设置，缓解稳定性-可塑性矛盾及灾难性遗忘问题。</p>
                 </article>
-                <article class="research-item tick reveal">
-                    <div class="ri-top">
-                        <span class="ri-index">R-02</span>
-                        <span class="ri-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14"/><path d="M3 9v-4h4M15 5h4v4M21 15v4h-4M9 19h-4v-4"/></svg>
-                        </span>
+                <article class="interest">
+                    <svg class="icon" aria-hidden="true"><use href="#i-timeline"></use></svg>
+                    <div>
+                        <h3><span data-i18n="tkg-title">时序知识图谱</span> <span class="abbreviation">TKG</span></h3>
+                        <p data-i18n="tkg-summary">在图谱中记录事实发生的时间，研究实体关系如何随时间变化。</p>
                     </div>
-                    <h3 data-i18n="research-od-title">目标检测与 YOLO 改进</h3>
-                    <p data-i18n="research-od-desc">聚焦小目标、遮挡、运动模糊等复杂场景，改进 YOLO 系列检测器。主导开发的"云视智盔"系统引入动态形变感知上采样与 WIoU 损失，面向智慧交通实现高精度头盔检测。</p>
-                </article>
-                <article class="research-item tick reveal">
-                    <div class="ri-top">
-                        <span class="ri-index">R-03</span>
-                        <span class="ri-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4" r="1.8"/><circle cx="4" cy="14" r="1.8"/><circle cx="20" cy="14" r="1.8"/><circle cx="12" cy="20" r="1.8"/><path d="M12 5.8 L5 12.5 M12 5.8 L19 12.5 M12 18.2 L5 15.5 M12 18.2 L19 15.5"/></svg>
-                        </span>
-                    </div>
-                    <h3 data-i18n="research-dl-title">深度学习与模型优化</h3>
-                    <p data-i18n="research-dl-desc">深入掌握卷积神经网络、Transformer 架构及 PyTorch 框架。研究方向涵盖模型轻量化设计、训练策略优化、损失函数重构，以及在噪声标注环境下的鲁棒性训练。</p>
-                </article>
-                <article class="research-item tick reveal">
-                    <div class="ri-top">
-                        <span class="ri-index">R-04</span>
-                        <span class="ri-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.4"/><path d="M12 4.5v-2M12 21.5v-2M4.5 12h-2M21.5 12h-2M6.7 6.7l-1.4-1.4M18.7 18.7l-1.4-1.4M17.3 6.7l1.4-1.4M5.3 18.7l1.4-1.4"/></svg>
-                        </span>
-                    </div>
-                    <h3 data-i18n="research-eng-title">工程实践</h3>
-                    <p data-i18n="research-eng-desc">具备 Python / C++ / JavaScript 编程能力，能够独立完成从数据处理、模型训练到系统部署的全流程。课余自主开发待办事项 APP、论文阅读工具等，持续精进工程能力。</p>
                 </article>
             </div>
         </div>
     </section>
 
-    <!-- ==================== Research Work (TAPC) ==================== -->
     <section id="research-work" class="section">
         <div class="container">
-            <div class="section-head reveal">
-                <span class="section-index">03</span>
-                <div class="section-titles">
-                    <h2 class="section-title" data-i18n="rw-heading">当前科研工作</h2>
-                    <span class="section-overline" data-i18n="overline-rw">Research Work</span>
-                </div>
-                <span class="section-rule" aria-hidden="true"></span>
+            <div class="section-head">
+                <h2 class="section-title" data-i18n="rw-heading">科研经历</h2>
+                <span class="section-en" lang="en" aria-hidden="true">Research Experience</span>
             </div>
-
-            <p class="rw-intro reveal" data-i18n="rw-intro">本项目针对类增量学习（Class-IL）设置下的灾难性遗忘问题，提出 <strong>Trace-Anchored Projector Consolidation (TAPC)</strong>——一种受人类记忆机制启发的轻量化抗遗忘方法。以预训练 ResNet-18 / ViT 为骨干获取稳定视觉特征，将每次梯度更新后的投影头参数状态视为一条"学习痕迹"，通过 EMA 周期性聚合近期痕迹形成 Anchor Projector，约束后续投影头更新，在保持新任务学习能力的同时显著减少旧知识遗忘。</p>
-
-            <!-- the method, drawn as a diagram -->
-            <div class="trace-demo reveal" id="trace-demo">
-                <span class="td-label td-left">学习痕迹<br>TRACES</span>
+            <h3 data-i18n="rw-title">TAPC · 类增量学习中的抗遗忘方法</h3>
+            <p class="rw-intro" data-i18n="rw-intro">在视觉模型持续学习的课题中，我们提出了 <strong>Trace-Anchored Projector Consolidation (TAPC)</strong>。该方法借鉴人类记忆机制，使用预训练的 ResNet-18 或 ViT 提取特征，把每次梯度更新后的投影头参数视作一条“学习痕迹”。通过指数移动平均（EMA）定期聚合近期痕迹，形成锚点投影头，约束后续更新，减少模型在学习新任务时对旧知识的遗忘。</p>
+            <div class="trace-demo" id="trace-demo">
+                <span data-i18n="traces">学习痕迹</span>
                 <svg class="td-svg" viewBox="0 0 560 96" fill="none" aria-hidden="true">
                     <path class="td-path" pathLength="1" d="M6 70 C 60 46 110 82 165 60 C 220 38 270 52 330 52 C 400 52 450 40 494 46"/>
-                    <path class="td-path td-path-red" pathLength="1" d="M6 26 C 70 44 120 18 175 36 C 230 54 275 58 330 46 C 400 40 450 50 493 47"/>
+                    <path class="td-path td-path-mid" pathLength="1" d="M6 26 C 70 44 120 18 175 36 C 230 54 275 58 330 46 C 400 40 450 50 493 47"/>
                     <path class="td-path" pathLength="1" d="M6 48 C 65 30 125 60 180 48 C 235 36 280 30 335 44 C 410 56 455 44 495 46"/>
                     <path class="td-halo" pathLength="1" d="M 470 46 A 28 28 0 1 0 526 46 A 28 28 0 1 0 470 46"/>
                     <rect class="td-anchor" x="488" y="36" width="20" height="20"/>
                 </svg>
-                <span class="td-label td-right">锚点<br>ANCHOR</span>
+                <span data-i18n="anchor">锚点投影头</span>
             </div>
-
-            <div class="plate tick reveal">
-                <div class="plate-head">
-                    <span class="plate-no">PLATE 01</span>
-                    <h3 class="plate-title" data-i18n="rw-method-title">方法框架</h3>
-                    <span class="plate-tags">TAPC · RESNET-18 / VIT</span>
-                </div>
-                <figure class="plate-media">
-                    <img src="assets/project-tapc-method.png?v=2026" alt="TAPC Method Framework">
-                    <figcaption data-i18n="rw-method-caption">TAPC：基于学习痕迹的投影头巩固机制</figcaption>
+            <div class="research-figures">
+                <figure class="research-figure">
+                    <h4 data-i18n="rw-method-title">方法框架</h4>
+                    <a class="preview" href="assets/project-tapc-method.png" target="_blank" rel="noopener">
+                        <img src="assets/project-tapc-method.png" width="1208" height="824" loading="lazy" alt="TAPC 投影头巩固机制" data-alt="rw-method-caption">
+                    </a>
+                    <figcaption data-i18n="rw-method-caption">TAPC 投影头巩固机制</figcaption>
                 </figure>
-                <div class="plate-foot">
-                    <span>DWG NO. JL-2026-TAPC</span>
-                    <span>SCALE 1:1</span>
-                    <span>REV. A</span>
-                </div>
+                <figure class="research-figure">
+                    <h4 data-i18n="rw-result-title">实验结果</h4>
+                    <a class="preview" href="assets/project-tapc-result.png" target="_blank" rel="noopener">
+                        <img src="assets/project-tapc-result.png" width="968" height="536" loading="lazy" alt="SplitCIFAR-10 / 100 与 Tiny-ImageNet 测试结果" data-alt="rw-result-caption">
+                    </a>
+                    <figcaption data-i18n="rw-result-caption">SplitCIFAR-10 / 100 与 Tiny-ImageNet 测试结果</figcaption>
+                </figure>
             </div>
-
-            <div class="plate tick reveal">
-                <div class="plate-head">
-                    <span class="plate-no">PLATE 02</span>
-                    <h3 class="plate-title" data-i18n="rw-result-title">实验结果</h3>
-                    <span class="plate-tags">CLASS-INCREMENTAL · ACCURACY</span>
+            <div class="metric-strip">
+                <div class="metric">
+                    <span class="rm-value">66.53%</span>
+                    <span class="rm-label">SplitCIFAR-100 (B=5120)</span>
                 </div>
-                <div class="metric-strip">
-                    <div class="metric">
-                        <span class="rm-value">66.53%</span>
-                        <span class="rm-label">SplitCIFAR-100 (B=5120)</span>
-                    </div>
-                    <div class="metric">
-                        <span class="rm-value delta">+6.79%</span>
-                        <span class="rm-label" data-i18n="rw-vs">对比 IMCL (TNNLS'25)</span>
-                    </div>
-                    <div class="metric">
-                        <span class="rm-value">81.48%</span>
-                        <span class="rm-label">SplitCIFAR-10 (B=500)</span>
-                    </div>
-                    <div class="metric">
-                        <span class="rm-value delta">+4.83%</span>
-                        <span class="rm-label" data-i18n="rw-vs">对比 IMCL (TNNLS'25)</span>
-                    </div>
+                <div class="metric">
+                    <span class="rm-value delta">+6.79%</span>
+                    <span class="rm-label" data-i18n="rw-vs">对比 IMCL (TNNLS'25)</span>
                 </div>
-                <figure class="plate-media">
-                    <img src="assets/project-tapc-result.png?v=2026" alt="TAPC Results">
-                    <figcaption data-i18n="rw-result-caption">在 SplitCIFAR-10 / 100 及 Tiny-ImageNet 上，TAPC 相较最新方法显著提升准确率</figcaption>
-                </figure>
-                <div class="plate-foot">
-                    <span>DWG NO. JL-2026-TAPC-R</span>
-                    <span>SCALE 1:1</span>
-                    <span>REV. A</span>
+                <div class="metric">
+                    <span class="rm-value">81.48%</span>
+                    <span class="rm-label">SplitCIFAR-10 (B=500)</span>
+                </div>
+                <div class="metric">
+                    <span class="rm-value delta">+4.83%</span>
+                    <span class="rm-label" data-i18n="rw-vs">对比 IMCL (TNNLS'25)</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ==================== Projects ==================== -->
     <section id="project" class="section">
         <div class="container">
-            <div class="section-head reveal">
-                <span class="section-index">04</span>
-                <div class="section-titles">
-                    <h2 class="section-title" data-i18n="project-heading">项目经历</h2>
-                    <span class="section-overline" data-i18n="overline-project">Projects</span>
-                </div>
-                <span class="section-rule" aria-hidden="true"></span>
+            <div class="section-head">
+                <h2 class="section-title" data-i18n="project-heading">项目经历</h2>
+                <span class="section-en" lang="en" aria-hidden="true">Selected Projects</span>
             </div>
-
-            <!-- Project 1: featured plate -->
-            <article class="plate plate-featured tick reveal">
-                <div class="pf-media">
-                    <span class="project-badge" data-i18n="project-badge">重点项目</span>
-                    <img src="assets/project-helmet.png?v=2026" alt="Helmet Detection Demo">
-                    <span class="pf-fig">FIG. 01 — DETECTION DEMO</span>
-                </div>
-                <div class="pf-body">
-                    <div class="pf-meta">
-                        <span class="plate-no">PJ-01</span>
-                        <span class="pf-cat">YOLO · 智慧交通</span>
+            <article class="project">
+                <div class="project-lead">
+                    <div>
+                        <span class="project-kind" data-i18n="project-badge">重点项目</span>
+                        <h3 data-i18n="project-name">电动自行车骑行者头盔佩戴检测</h3>
+                        <p class="subtitle" data-i18n="project-subtitle">基于 YOLO 的目标检测 · 智慧交通安全</p>
+                        <p data-i18n="project-summary">面向真实交通监控场景，检测电动自行车骑行者是否佩戴头盔。针对小目标、遮挡与运动模糊，改进了上采样与损失函数，并结合目标跟踪和滑动窗口投票，减少连续画面中的标签闪烁。</p>
+                        <div class="tags"><span>YOLO11n</span><span>Wise-IoU</span><span>DySample</span><span>ByteTrack</span><span>Flask</span></div>
+                        <a class="repo" href="https://github.com/RJL816/YOLO-helmet" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg><span data-i18n="repo">查看源码</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
                     </div>
-                    <h3 class="project-title" data-i18n="project-name">电动自行车骑行者头盔佩戴检测</h3>
-                    <p class="project-subtitle" data-i18n="project-subtitle">基于 YOLO 的目标检测 — 面向智慧交通安全场景</p>
-
-                    <div class="pf-cols">
-                        <div class="pf-col">
-                            <div class="project-section">
-                                <h4 data-i18n="project-bg-title">项目背景</h4>
-                                <p data-i18n="project-bg-text">随着电动自行车在城市交通中的快速增长，头盔佩戴合规性已成为关键的交通安全问题。本项目开发了一套基于视觉的自动化检测系统，用于在真实交通场景中识别电动自行车骑行者是否正确佩戴头盔。</p>
-                            </div>
-
-                            <div class="project-section">
-                                <h4 data-i18n="project-ch-title">研究挑战</h4>
-                                <ul class="challenge-list">
-                                    <li data-i18n="project-ch-small"><strong>小目标检测：</strong>监控画面中骑行者和头盔所占像素面积有限，特征信息不足。</li>
-                                    <li data-i18n="project-ch-flicker"><strong>标签闪烁：</strong>运动车辆在不同时刻遮挡状态不同，同一画面易预测出不同结果。</li>
-                                    <li data-i18n="project-ch-blur"><strong>运动模糊：</strong>快速行驶的电动车产生显著的运动模糊伪影。</li>
-                                    <li data-i18n="project-ch-complex"><strong>复杂背景：</strong>密集的城市环境造成高度遮挡和杂乱背景干扰。</li>
-                                    <li data-i18n="project-ch-noisy"><strong>噪声标注：</strong>真实场景数据集存在标签错误和边界框不一致等问题。</li>
-                                </ul>
-                            </div>
-
-                            <div class="project-section">
-                                <h4 data-i18n="project-tech-title">技术改进策略</h4>
-                                <div class="tech-tags">
-                                    <span class="tag tag-tech">Wise-IoU 损失函数</span>
-                                    <span class="tag tag-tech">DySample 上采样</span>
-                                    <span class="tag tag-tech">ByteTrack 跟踪</span>
-                                    <span class="tag tag-tech">滑动窗口投票机制</span>
+                    <a class="preview" href="assets/project-helmet.png" target="_blank" rel="noopener">
+                        <img src="assets/project-helmet.png" width="1909" height="992" loading="lazy" alt="云视智盔 · 头盔佩戴检测系统" data-alt="project-demo">
+                    </a>
+                </div>
+                <details>
+                    <summary><span data-i18n="details">项目详情</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg></summary>
+                    <div class="project-details">
+                        <div>
+                            <h4 data-i18n="project-bg-title">项目背景</h4>
+                            <p data-i18n="project-bg-text">随着电动自行车在城市交通中的快速增长，头盔佩戴合规性已成为关键的交通安全问题。本项目开发了一套基于视觉的自动化检测系统，用于在真实交通场景中识别电动自行车骑行者是否正确佩戴头盔。</p>
+                        </div>
+                        <div>
+                            <h4 data-i18n="project-ch-title">研究挑战</h4>
+                            <ul class="challenge-list">
+                                <li data-i18n="project-ch-small"><strong>小目标检测：</strong>监控画面中骑行者和头盔所占像素面积有限，特征信息不足。</li>
+                                <li data-i18n="project-ch-flicker"><strong>标签闪烁：</strong>运动车辆在不同时刻遮挡状态不同，同一画面易预测出不同结果。</li>
+                                <li data-i18n="project-ch-blur"><strong>运动模糊：</strong>快速行驶的电动车产生显著的运动模糊伪影。</li>
+                                <li data-i18n="project-ch-complex"><strong>复杂背景：</strong>密集的城市环境造成高度遮挡和杂乱背景干扰。</li>
+                                <li data-i18n="project-ch-noisy"><strong>噪声标注：</strong>真实场景数据集存在标签错误和边界框不一致等问题。</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 data-i18n="project-sys-title">工程实现</h4>
+                            <p data-i18n="project-sys-text">基于 Flask 搭建 Web 检测平台，支持视频上传、实时推理与检测结果可视化。系统提供直观的操作界面，用户可上传交通监控录像，系统自动生成带有检测框标注的可视化结果。</p>
+                        </div>
+                        <div>
+                            <h4 data-i18n="project-result-title">实验结果</h4>
+                            <div class="metric-strip ms-inline">
+                                <div class="metric">
+                                    <span class="rm-value">0.855</span>
+                                    <span class="rm-label" data-i18n="project-r-map">mAP50</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="rm-value delta">+0.96%</span>
+                                    <span class="rm-label" data-i18n="project-r-gain">较 YOLO11n</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="rm-value">6.5 G</span>
+                                    <span class="rm-label" data-i18n="project-r-flops">计算量</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="rm-value rm-text" data-i18n="project-r-award">国家级三等奖</span>
+                                    <span class="rm-label" data-i18n="project-r-award-label">计算机设计大赛</span>
                                 </div>
                             </div>
                         </div>
-
-                        <div class="pf-col">
-                            <div class="project-section">
-                                <h4 data-i18n="project-sys-title">工程实现</h4>
-                                <p data-i18n="project-sys-text">基于 Flask 搭建 Web 检测平台，支持视频上传、实时推理与检测结果可视化。系统提供直观的操作界面，用户可上传交通监控录像，系统自动生成带有检测框标注的可视化结果。</p>
-                            </div>
-
-                            <div class="project-section">
-                                <h4 data-i18n="project-result-title">实验结果</h4>
-                                <div class="metric-strip ms-inline">
-                                    <div class="metric">
-                                        <span class="rm-value">0.855</span>
-                                        <span class="rm-label" data-i18n="project-r-map">mAP50</span>
-                                    </div>
-                                    <div class="metric">
-                                        <span class="rm-value delta">+0.96%</span>
-                                        <span class="rm-label" data-i18n="project-r-gain">较 YOLO11n</span>
-                                    </div>
-                                    <div class="metric">
-                                        <span class="rm-value">6.5 G</span>
-                                        <span class="rm-label" data-i18n="project-r-flops">计算量</span>
-                                    </div>
-                                    <div class="metric">
-                                        <span class="rm-value rm-text" data-i18n="project-r-award">国家级三等奖</span>
-                                        <span class="rm-label" data-i18n="project-r-award-label">计算机设计大赛</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="project-links">
-                                <span class="project-link-hint" data-i18n="project-repo-hint">项目仓库</span>
-                                <a href="https://github.com/RJL816/YOLO-helmet" class="link-arrow" target="_blank" rel="noopener">View on GitHub <span class="arrow">&#8599;</span></a>
-                            </div>
-                        </div>
                     </div>
-                </div>
+                </details>
             </article>
 
-            <!-- Project 2: smart walker -->
-            <article class="plate plate-walker tick reveal">
-                <div class="pw-head">
-                    <span class="plate-no">PJ-02</span>
-                    <span class="tag tag-primary" data-i18n="project2-badge">省级大创</span>
-                    <span class="grade-chip" data-i18n="project2-grade">优秀结题</span>
-                </div>
-                <h3 class="project-title" data-i18n="project2-name">"智行者"智能拐杖 — 助力盲人出行</h3>
-                <p class="project-subtitle" data-i18n="project2-subtitle">省级大学生创新创业项目 · 嵌入式 AI · 多传感器融合</p>
-                <div class="project-aside">
-                    <img src="assets/project-smartwalker.png?v=2026" alt="Smart Walker System">
-                    <p class="aside-caption" data-i18n="project2-aside-caption">"智行者"智能拐杖</p>
-                </div>
-
-                <div class="project-section">
-                    <h4 data-i18n="project2-bg-title">项目背景</h4>
-                    <p data-i18n="project2-bg-text">针对视障人士出行困难的社会问题，本项目设计了一款基于多传感器融合的智能拐杖系统，结合激光雷达、摄像头与超声波传感器，实现对周围环境的全方位感知与实时障碍物预警，旨在为盲人提供安全、可靠的出行辅助。</p>
-                </div>
-
-                <div class="project-section">
-                    <h4 data-i18n="project2-tech-title">技术方案</h4>
-                    <div class="tech-tags">
-                        <span class="tag tag-tech">LiDAR 激光雷达</span>
-                        <span class="tag tag-tech">树莓派部署</span>
-                        <span class="tag tag-tech">YOLO 识别模型</span>
-                        <span class="tag tag-tech">STM32</span>
-                        <span class="tag tag-tech">超声波测距</span>
-                        <span class="tag tag-tech">摄像头</span>
+            <article class="project walker">
+                <div class="project-lead">
+                    <div>
+                        <span class="project-kind"><span data-i18n="project2-badge">省级大创</span> · <span data-i18n="project2-grade">优秀结题</span></span>
+                        <h3 data-i18n="project2-name">“智行者”智能拐杖</h3>
+                        <p class="subtitle" data-i18n="project2-subtitle">省级大学生创新创业项目 · 嵌入式 AI · 多传感器融合</p>
+                        <p data-i18n="project2-summary">为视障人士设计的出行辅助设备，融合激光雷达、摄像头和超声波测距，实现障碍物检测与语音提醒。我负责硬件电路设计、激光雷达调试以及与树莓派的数据通信。</p>
+                        <div class="tags"><span>LiDAR</span><span>Raspberry Pi</span><span>YOLO</span><span>STM32</span><span>GPS</span></div>
                     </div>
+                    <a class="preview" href="assets/project-smartwalker.png" target="_blank" rel="noopener">
+                        <img src="assets/project-smartwalker.png" width="441" height="493" loading="lazy" alt=""智行者"智能拐杖" data-alt="project2-aside-caption">
+                    </a>
                 </div>
-
-                <div class="project-section">
-                    <h4 data-i18n="project2-role-title">我的工作</h4>
-                    <p data-i18n="project2-role-text">负责系统硬件电路的设计与搭建，完成激光雷达的调试与参数配置，实现 LiDAR 与树莓派之间的数据通信，确保多传感器数据的稳定采集与融合处理。</p>
-                </div>
-
-                <div class="project-section">
-                    <h4 data-i18n="project2-result-title">项目成果</h4>
-                    <p data-i18n="project2-result-text">系统在 0.5m / 1m / 1.5m 三档距离下完成前方、左前、右前三个方向的障碍物检测与语音提醒，可识别凳子、车辆、行人等目标，并集成 GPS 定位监护。项目获评省级大学生创新创业训练计划项目，以<strong>优秀等级结题</strong>。</p>
-                </div>
-                <div class="project-clear"></div>
-            </article>
-
-            <!-- Projects 3 & 4: side-project duo -->
-            <div class="duo">
-                <article class="duo-card tick reveal">
-                    <div class="duo-head">
-                        <span class="plate-no">PJ-03</span>
-                        <span class="tag tag-primary" data-i18n="project3-badge">个人项目</span>
-                    </div>
-                    <h3 class="project-title" data-i18n="project4-name">Todo APP — 待办事项应用</h3>
-                    <p class="project-subtitle" data-i18n="project4-subtitle">个人项目 · Windows / Android 双端 · 全栈独立开发</p>
-                    <div class="duo-img">
-                        <img src="assets/project-todoapp.png?v=2026" alt="Todo APP Interface">
-                        <span class="aside-caption" data-i18n="project4-aside-caption">Todo APP 界面</span>
-                    </div>
-                    <div class="project-section">
-                        <h4 data-i18n="project4-desc-title">项目简介</h4>
-                        <p data-i18n="project4-desc-text">一款集成<strong>目标打卡、日程管理、智能课程表与备忘录</strong>的全能待办应用，支持 Windows 与 Android 双平台运行。结合奖励反馈机制（热力图统计、连续打卡里程碑、撒花庆祝与音效提示），让学习与生活管理更高效有趣。</p>
-                        <p data-i18n="project4-desc-text2">支持从 Excel 一键导入教务系统课程表、Android 端桌面小组件、每日/一次性任务分类管理等实用功能。从产品设计、界面交互到双端打包发布全程独立完成，全面锻炼了全栈工程与产品思维。</p>
-                        <div class="tech-tags">
-                            <span class="tag tag-tech">Windows / Android 双端</span>
-                            <span class="tag tag-tech">Excel 导入</span>
-                            <span class="tag tag-tech">桌面小组件</span>
-                            <span class="tag tag-tech">数据可视化</span>
+                <details>
+                    <summary><span data-i18n="details">项目详情</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg></summary>
+                    <div class="project-details">
+                        <div>
+                            <h4 data-i18n="project2-bg-title">项目背景</h4>
+                            <p data-i18n="project2-bg-text">针对视障人士出行困难的社会问题，本项目设计了一款基于多传感器融合的智能拐杖系统，结合激光雷达、摄像头与超声波传感器，实现对周围环境的全方位感知与实时障碍物预警，旨在为盲人提供安全、可靠的出行辅助。</p>
+                        </div>
+                        <div>
+                            <h4 data-i18n="project2-role-title">我的工作</h4>
+                            <p data-i18n="project2-role-text">负责系统硬件电路的设计与搭建，完成激光雷达的调试与参数配置，实现 LiDAR 与树莓派之间的数据通信，确保多传感器数据的稳定采集与融合处理。</p>
+                        </div>
+                        <div>
+                            <h4 data-i18n="project2-result-title">项目成果</h4>
+                            <p data-i18n="project2-result-text">系统在 0.5m / 1m / 1.5m 三档距离下完成前方、左前、右前三个方向的障碍物检测与语音提醒，可识别凳子、车辆、行人等目标，并集成 GPS 定位监护。项目获评省级大学生创新创业训练计划项目，以<strong>优秀等级结题</strong>。</p>
                         </div>
                     </div>
-                    <div class="duo-links">
-                        <span class="project-link-hint" data-i18n="project-repo-hint">项目仓库</span>
-                        <a href="https://github.com/RJL816/TODOAPP" class="link-arrow" target="_blank" rel="noopener">View on GitHub <span class="arrow">&#8599;</span></a>
+                </details>
+            </article>
+
+            <div class="apps">
+                <article class="app">
+                    <h3 data-i18n="project4-name">拾序 · Dayloom</h3>
+                    <p class="subtitle" data-i18n="project4-subtitle">学习与生活管理 · Windows / Android</p>
+                    <figure class="gallery">
+                        <div class="slides">
+                            <a class="preview" href="assets/dayloom-hero-immersive.jpg" target="_blank" rel="noopener">
+                                <img src="assets/dayloom-hero-immersive.jpg" width="1600" height="900" loading="lazy" alt="沉浸专注" data-alt="dayloom-focus">
+                            </a>
+                            <a class="preview" href="assets/dayloom-home-night.jpg" target="_blank" rel="noopener">
+                                <img src="assets/dayloom-home-night.jpg" width="1600" height="900" loading="lazy" alt="桌面首页 · 夜间场景" data-alt="dayloom-home">
+                            </a>
+                            <a class="preview" href="assets/dayloom-timetable.jpg" target="_blank" rel="noopener">
+                                <img src="assets/dayloom-timetable.jpg" width="1600" height="900" loading="lazy" alt="每周课程表" data-alt="dayloom-plan">
+                            </a>
+                            <a class="preview" href="assets/dayloom-weekly-review.jpg" target="_blank" rel="noopener">
+                                <img src="assets/dayloom-weekly-review.jpg" width="1600" height="900" loading="lazy" alt="学习周回顾" data-alt="dayloom-review">
+                            </a>
+                            <a class="preview" href="assets/dayloom-mobile.jpg" target="_blank" rel="noopener">
+                                <img src="assets/dayloom-mobile.jpg" width="1420" height="914" loading="lazy" alt="Android 手机端" data-alt="dayloom-mobile">
+                            </a>
+                        </div>
+                        <figcaption aria-live="polite">
+                            <span class="caption">沉浸专注</span>
+                            <button type="button" class="icon-button prev" aria-label="上一张" data-label="prev"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg></button>
+                            <span class="count">1 / 5</span>
+                            <button type="button" class="icon-button next" aria-label="下一张" data-label="next"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+                        </figcaption>
+                    </figure>
+                    <p data-i18n="project4-desc-text">我用 Flutter 独立开发了拾序，把待办、课表和番茄钟放在一起。用户可以从 Excel 导入课表，切换到沉浸模式专注学习，再通过周回顾查看时间分配。</p>
+                    <p data-i18n="project4-desc-text2">环境模式随时间和天气切换背景，也可切回纸面模式。应用支持记录训练、饮食与消费，用户可以选择向 AI 助手分享哪些数据来获取建议。</p>
+                    <div class="app-foot">
+                        <div class="tags"><span>Flutter</span><span>Dart</span><span>Isar</span></div>
+                        <a class="repo" href="https://github.com/RJL816/TODOAPP" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg><span data-i18n="repo">查看源码</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
                     </div>
                 </article>
 
-                <article class="duo-card tick reveal">
-                    <div class="duo-head">
-                        <span class="plate-no">PJ-04</span>
-                        <span class="tag tag-primary" data-i18n="project5-badge">个人项目</span>
-                    </div>
-                    <h3 class="project-title" data-i18n="project5-name">Paper Insight — 论文阅读工具</h3>
-                    <p class="project-subtitle" data-i18n="project5-subtitle">个人项目 · 桌面端 · AI 辅助科研阅读</p>
-                    <div class="filmstrip" id="filmstrip">
-                        <img src="assets/project-paperinsight1.png?v=2026" alt="Paper Insight Screenshot 1">
-                        <img src="assets/project-paperinsight2.png?v=2026" alt="Paper Insight Screenshot 2">
-                        <img src="assets/project-paperinsight3.png?v=2026" alt="Paper Insight Screenshot 3">
-                    </div>
-                    <div class="film-meta">
-                        <span>IMG <b id="film-idx">01</b> / 03</span>
-                        <span data-i18n="project5-gallery-hint">滑动查看 →</span>
-                    </div>
-                    <div class="project-section">
-                        <h4 data-i18n="project5-desc-title">项目简介</h4>
-                        <p data-i18n="project5-desc-text">一款面向科研人员的<strong>本地学术论文阅读助手</strong>，导入 PDF 即可获得 AI 精读报告、双语对照翻译、划词翻译、Markdown 笔记、生词本与 AI 多轮问答。所有数据保存在本地，兼顾效率与隐私。</p>
-                        <p data-i18n="project5-desc-text2">支持树形文献库管理、按分类/年份筛选、Doc2X 高精度解析、双语翻译导出为中文 PDF 等功能，并兼容 DeepSeek / OpenAI / 通义千问等多种 AI 接口。项目源于自身科研阅读痛点，独立完成从需求分析、架构设计到全功能实现。</p>
-                        <div class="tech-tags">
-                            <span class="tag tag-tech">AI 精读报告</span>
-                            <span class="tag tag-tech">划词翻译</span>
-                            <span class="tag tag-tech">Markdown 笔记</span>
-                            <span class="tag tag-tech">生词本</span>
-                            <span class="tag tag-tech">本地存储</span>
+                <article class="app">
+                    <h3 data-i18n="project5-name">Paper Insight</h3>
+                    <p class="subtitle" data-i18n="project5-subtitle">论文阅读助手 · 桌面端</p>
+                    <figure class="gallery">
+                        <div class="slides">
+                            <a class="preview" href="assets/project-paperinsight1.png" target="_blank" rel="noopener">
+                                <img src="assets/project-paperinsight1.png" width="1906" height="996" loading="lazy" alt="论文精读与翻译" data-alt="paper-read">
+                            </a>
+                            <a class="preview" href="assets/project-paperinsight2.png" target="_blank" rel="noopener">
+                                <img src="assets/project-paperinsight2.png" width="1369" height="869" loading="lazy" alt="文献库" data-alt="paper-library">
+                            </a>
+                            <a class="preview" href="assets/project-paperinsight3.png" target="_blank" rel="noopener">
+                                <img src="assets/project-paperinsight3.png" width="1435" height="870" loading="lazy" alt="双语对照阅读" data-alt="paper-bilingual">
+                            </a>
                         </div>
-                    </div>
-                    <div class="duo-links">
-                        <span class="project-link-hint" data-i18n="project-repo-hint">项目仓库</span>
-                        <a href="https://github.com/RJL816/PaperInsight" class="link-arrow" target="_blank" rel="noopener">View on GitHub <span class="arrow">&#8599;</span></a>
+                        <figcaption aria-live="polite">
+                            <span class="caption">论文精读与翻译</span>
+                            <button type="button" class="icon-button prev" aria-label="上一张" data-label="prev"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg></button>
+                            <span class="count">1 / 3</span>
+                            <button type="button" class="icon-button next" aria-label="下一张" data-label="next"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+                        </figcaption>
+                    </figure>
+                    <p data-i18n="project5-desc-text">一款面向科研人员的<strong>本地学术论文阅读助手</strong>，导入 PDF 即可获得 AI 精读报告、双语对照翻译、划词翻译、Markdown 笔记、生词本与 AI 多轮问答。所有数据保存在本地，兼顾效率与隐私。</p>
+                    <p data-i18n="project5-desc-text2">我从自己的阅读需求出发，独立完成了设计与开发。工具支持树形文献库、按分类和年份筛选、Doc2X 解析与中文 PDF 导出，兼容 DeepSeek、OpenAI 和通义千问等接口。</p>
+                    <div class="app-foot">
+                        <div class="tags"><span>PDF</span><span>Doc2X</span><span>Markdown</span></div>
+                        <a class="repo" href="https://github.com/RJL816/PaperInsight" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg><span data-i18n="repo">查看源码</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
                     </div>
                 </article>
             </div>
         </div>
     </section>
 
-    <!-- ==================== Publications ==================== -->
     <section id="publications" class="section">
         <div class="container">
-            <div class="section-head reveal">
-                <span class="section-index">05</span>
-                <div class="section-titles">
-                    <h2 class="section-title" data-i18n="pub-heading">论文成果</h2>
-                    <span class="section-overline" data-i18n="overline-pub">Publications</span>
-                </div>
-                <span class="section-rule" aria-hidden="true"></span>
+            <div class="section-head">
+                <h2 class="section-title" data-i18n="pub-heading">论文成果</h2>
+                <span class="section-en" lang="en" aria-hidden="true">Publications</span>
             </div>
-            <div class="pub-card tick reveal">
-                <span class="pub-index">P-01</span>
-                <div class="pub-body">
-                    <h3 class="pub-title" data-i18n="pub1-title">Trace-Anchored Projector Consolidation: A Lightweight Approach to Class-Incremental Learning</h3>
-                    <p class="pub-authors" data-i18n="pub1-authors"><strong>Qiang Wang, Jialun Ren, Zijian Zhao, Shuang Wei</strong> </p>
-                    <p class="pub-venue" data-i18n="pub1-venue">撰写中，2026.</p>
-                    <div class="pub-tags">
-                        <span class="tag tag-outline">Continual Learning</span>
-                        <span class="tag tag-outline">Class-IL</span>
-                        <span class="tag tag-outline">Catastrophic Forgetting</span>
-                    </div>
+            <article class="publication">
+                <div>
+                    <h3 data-i18n="pub1-title">Trace-Anchored Projector Consolidation: A Lightweight Approach to Class-Incremental Learning</h3>
+                    <p class="pub-authors" data-i18n="pub1-authors">Qiang Wang, <strong>Jialun Ren</strong>, Zijian Zhao, Shuang Wei</p>
+                    <div class="tags"><span>Continual Learning</span><span>Class-IL</span><span>Catastrophic Forgetting</span></div>
                 </div>
-                <span class="stamp" data-i18n="pub-stamp">撰写中</span>
-            </div>
-            <!-- TODO: 添加更多论文, 复制上方 .pub-card 结构并补充对应 i18n 键 -->
+                <p class="pub-status" data-i18n="pub1-venue">撰写中 · 2026</p>
+            </article>
         </div>
     </section>
 
-    <!-- ==================== Awards ==================== -->
     <section id="awards" class="section">
         <div class="container">
-            <div class="section-head reveal">
-                <span class="section-index">06</span>
-                <div class="section-titles">
-                    <h2 class="section-title" data-i18n="awards-heading">获奖荣誉</h2>
-                    <span class="section-overline" data-i18n="overline-awards">Honors</span>
-                </div>
-                <span class="section-rule" aria-hidden="true"></span>
+            <div class="section-head">
+                <h2 class="section-title" data-i18n="awards-heading">获奖荣誉</h2>
+                <span class="section-en" lang="en" aria-hidden="true">Awards &amp; Honors</span>
             </div>
-
-            <div class="tl reveal">
+            <div class="tl">
                 <div class="tl-year">
                     <span class="tl-label">2026</span>
                     <div class="tl-items">
@@ -624,160 +436,127 @@
                     </div>
                 </div>
             </div>
-            <p class="hand-note awards-note reveal" data-i18n="awards-note">✎ 共 10+ 项荣誉 · 以上为代表性奖项</p>
+            <p class="note" data-i18n="awards-note">以上为代表性奖项，共获 10 余项荣誉。</p>
         </div>
     </section>
 
-    <!-- ==================== Skills ==================== -->
     <section id="skills" class="section">
         <div class="container">
-            <div class="section-head reveal">
-                <span class="section-index">07</span>
-                <div class="section-titles">
-                    <h2 class="section-title" data-i18n="skills-heading">专业技能</h2>
-                    <span class="section-overline" data-i18n="overline-skills">Skills</span>
-                </div>
-                <span class="section-rule" aria-hidden="true"></span>
+            <div class="section-head">
+                <h2 class="section-title" data-i18n="skills-heading">专业技能</h2>
+                <span class="section-en" lang="en" aria-hidden="true">Skills</span>
             </div>
             <div class="skills-grid">
-                <div class="drawer reveal">
-                    <div class="drawer-handle"><span class="grip"><i></i><i></i><i></i></span><span class="drawer-no">DRAWER 01</span></div>
-                    <div class="drawer-body">
-                        <h3 data-i18n="skills-prog">编程语言</h3>
-                        <div class="skill-tags">
-                            <span class="tag tag-skill">Python</span>
-                            <span class="tag tag-skill">C / C++</span>
-                            <span class="tag tag-skill">JavaScript</span>
-                        </div>
-                    </div>
+                <div class="skill">
+                    <h3 data-i18n="skills-prog">编程语言</h3>
+                    <p><span>Python</span> · <span>C / C++</span> · <span>JavaScript</span></p>
                 </div>
-                <div class="drawer reveal">
-                    <div class="drawer-handle"><span class="grip"><i></i><i></i><i></i></span><span class="drawer-no">DRAWER 02</span></div>
-                    <div class="drawer-body">
-                        <h3 data-i18n="skills-frame">框架与库</h3>
-                        <div class="skill-tags">
-                            <span class="tag tag-skill">PyTorch</span>
-                            <span class="tag tag-skill">Flask</span>
-                            <span class="tag tag-skill">OpenCV</span>
-                            <span class="tag tag-skill">NumPy</span>
-                        </div>
-                    </div>
+                <div class="skill">
+                    <h3 data-i18n="skills-frame">框架与库</h3>
+                    <p><span>PyTorch</span> · <span>Flask</span> · <span>OpenCV</span> · <span>NumPy</span></p>
                 </div>
-                <div class="drawer reveal">
-                    <div class="drawer-handle"><span class="grip"><i></i><i></i><i></i></span><span class="drawer-no">DRAWER 03</span></div>
-                    <div class="drawer-body">
-                        <h3 data-i18n="skills-tools">工具与平台</h3>
-                        <div class="skill-tags">
-                            <span class="tag tag-skill">Git</span>
-                            <span class="tag tag-skill">Zotero</span>
-                            <span class="tag tag-skill">LaTeX</span>
-                            <span class="tag tag-skill">Obsidian</span>
-                        </div>
-                    </div>
+                <div class="skill">
+                    <h3 data-i18n="skills-tools">工具与平台</h3>
+                    <p><span>Git</span> · <span>Zotero</span> · <span>LaTeX</span> · <span>Obsidian</span></p>
                 </div>
-                <div class="drawer reveal">
-                    <div class="drawer-handle"><span class="grip"><i></i><i></i><i></i></span><span class="drawer-no">DRAWER 04</span></div>
-                    <div class="drawer-body">
-                        <h3 data-i18n="skills-research">研究技能</h3>
-                        <div class="skill-tags">
-                            <span class="tag tag-skill">YOLO Series</span>
-                            <span class="tag tag-skill">Object Detection</span>
-                            <span class="tag tag-skill">Continual Learning</span>
-                            <span class="tag tag-skill">Ablation Study</span>
-                        </div>
-                    </div>
+                <div class="skill">
+                    <h3 data-i18n="skills-research">研究技能</h3>
+                    <p><span>YOLO Series</span> · <span>Object Detection</span> · <span>Continual Learning</span> · <span>Ablation Study</span></p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ==================== Contact ==================== -->
     <section id="contact" class="section">
         <div class="container">
-            <div class="section-head reveal">
-                <span class="section-index">08</span>
-                <div class="section-titles">
-                    <h2 class="section-title" data-i18n="contact-heading">联系方式</h2>
-                    <span class="section-overline" data-i18n="overline-contact">Contact</span>
-                </div>
-                <span class="section-rule" aria-hidden="true"></span>
+            <div class="section-head">
+                <h2 class="section-title" data-i18n="contact-heading">联系方式</h2>
+                <span class="section-en" lang="en" aria-hidden="true">Contact</span>
             </div>
-            <h3 class="contact-big reveal" data-i18n="contact-big">聊聊研究，<br>也聊聊别的。</h3>
-            <p class="hand-note contact-note reveal" data-i18n="contact-note">✉ 邮件 24 小时内回复</p>
-            <p class="contact-intro reveal" data-i18n="contact-intro">欢迎学术交流与合作探讨，期待与您联系！</p>
-            <div class="contact-grid reveal">
-                <a href="mailto:renjl323@163.com" class="contact-card tick">
-                    <span class="contact-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                    </span>
-                    <div class="contact-text">
-                        <strong data-i18n="contact-email">邮箱</strong>
-                        <p>renjl323@163.com</p>
-                    </div>
-                    <span class="contact-arrow">&#8599;</span>
-                </a>
-                <a href="https://github.com/RJL816" class="contact-card tick" target="_blank" rel="noopener">
-                    <span class="contact-icon">
-                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-                    </span>
-                    <div class="contact-text">
+            <div class="contact-content">
+                <div>
+                    <h3 class="contact-big" data-i18n="contact-big">聊聊研究，<br>也聊聊别的。</h3>
+                    <p data-i18n="contact-intro">欢迎学术交流与合作探讨，期待与您联系！</p>
+                    <p class="note" data-i18n="contact-note">邮件通常在 24 小时内回复。</p>
+                </div>
+                <div class="contact-list">
+                    <a class="contact-link" href="mailto:renjl323@163.com">
+                        <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg>
+                        <strong><span data-i18n="contact-email">邮箱</span></strong>
+                        <span>renjl323@163.com</span>
+                        <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+                    </a>
+                    <a class="contact-link" href="https://github.com/RJL816" target="_blank" rel="noopener">
+                        <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
                         <strong>GitHub</strong>
-                        <p>github.com/RJL816</p>
-                    </div>
-                    <span class="contact-arrow">&#8599;</span>
-                </a>
-                <a href="https://RJL816.github.io" class="contact-card tick" target="_blank" rel="noopener">
-                    <span class="contact-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                    </span>
-                    <div class="contact-text">
-                        <strong data-i18n="contact-homepage">个人主页</strong>
-                        <p>RJL816.github.io</p>
-                    </div>
-                    <span class="contact-arrow">&#8599;</span>
-                </a>
-                <a href="assets/cv.pdf?v=20260820" class="contact-card tick" target="_blank">
-                    <span class="contact-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                    </span>
-                    <div class="contact-text">
-                        <strong data-i18n="contact-cv">简历</strong>
-                        <p data-i18n="contact-cv-desc">下载 PDF</p>
-                    </div>
-                    <span class="contact-arrow">&#8599;</span>
-                </a>
+                        <span>github.com/RJL816</span>
+                        <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+                    </a>
+                    <a class="contact-link" href="https://RJL816.github.io" target="_blank" rel="noopener">
+                        <svg class="icon" aria-hidden="true"><use href="#i-world"></use></svg>
+                        <strong><span data-i18n="contact-homepage">个人主页</span></strong>
+                        <span>RJL816.github.io</span>
+                        <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+                    </a>
+                    <a class="contact-link" href="assets/cv.pdf?v=20260820" target="_blank" rel="noopener">
+                        <svg class="icon" aria-hidden="true"><use href="#i-file-text"></use></svg>
+                        <strong><span data-i18n="contact-cv">简历</span></strong>
+                        <span><span data-i18n="contact-cv-desc">查看 PDF</span></span>
+                        <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+                    </a>
+                </div>
             </div>
         </div>
     </section>
-
     </main>
 
-    <!-- ==================== Footer (drawing title block) ==================== -->
     <footer id="footer">
         <div class="container">
-            <p class="footer-sign reveal">任佳伦 <i>Jialun Ren</i></p>
-            <div class="title-block reveal">
-                <div class="tb-cell"><span class="tb-k">设计 DESIGNED</span><span class="tb-v">任佳伦 · Jialun Ren</span></div>
-                <div class="tb-cell"><span class="tb-k">图号 DWG NO.</span><span class="tb-v">JL-2026-WEB</span></div>
-                <div class="tb-cell"><span class="tb-k">比例 SCALE</span><span class="tb-v">1 : 1</span></div>
-                <div class="tb-cell"><span class="tb-k">版次 REV · 日期 DATE</span><span class="tb-v">A · 2026.01</span></div>
-            </div>
-            <p class="footer-text" data-i18n="footer-text">&copy; 2026 Jialun Ren. Powered by GitHub Pages.</p>
-            <p class="footer-mono">NO FRAMEWORKS · NO BUILD TOOLS · JUST HTML / CSS / JS</p>
+            <p class="signature" lang="en">Jialun Ren</p>
+            <p data-i18n="footer-text">&copy; 2026 Jialun Ren. Powered by GitHub Pages.</p>
         </div>
+        <a id="back-to-top" class="icon-button" href="#hero" aria-label="返回顶部" data-label="nav-back"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
     </footer>
 
-    <!-- ==================== Back to Top ==================== -->
-    <button id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">&#8593;</button>
+    <dialog id="viewer" aria-label="图片预览" data-label="viewer">
+        <button type="button" class="icon-button close" autofocus aria-label="关闭大图" data-label="close"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+        <div class="viewer-stage">
+            <button type="button" class="zoom" aria-pressed="false" aria-label="放大图片" data-label="zoom"><img alt=""></button>
+        </div>
+        <div class="viewer-controls">
+            <button type="button" class="icon-button prev" aria-label="上一张" data-label="prev"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg></button>
+            <span class="caption" aria-live="polite"></span>
+            <button type="button" class="icon-button next" aria-label="下一张" data-label="next"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+        </div>
+    </dialog>
 
-    <!-- ==================== Scripts ==================== -->
+    <!-- Icons from Tabler (assets/LICENSE-Tabler.txt) and the existing GitHub mark. -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" width="0" height="0" aria-hidden="true">
+        <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M5 12l14 0" /><path d="M5 12l6 6" /><path d="M5 12l6 -6" /></symbol>
+        <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></symbol>
+        <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 5l0 14" /><path d="M18 11l-6 -6" /><path d="M6 11l6 -6" /></symbol>
+        <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M17 7l-10 10" /><path d="M8 7l9 0l0 9" /></symbol>
+        <symbol id="i-book-2" viewBox="0 0 24 24"><path d="M19 4v16h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12" /><path d="M19 16h-12a2 2 0 0 0 -2 2" /><path d="M9 8h6" /></symbol>
+        <symbol id="i-chart-bar" viewBox="0 0 24 24"><path d="M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -6" /><path d="M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -10" /><path d="M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -14" /><path d="M4 20h14" /></symbol>
+        <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6l6 -6" /></symbol>
+        <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" /><path d="M9 9l1 0" /><path d="M9 13l6 0" /><path d="M9 17l6 0" /></symbol>
+        <symbol id="i-github" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></g></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10" /><path d="M3 7l9 6l9 -6" /></symbol>
+        <symbol id="i-menu-2" viewBox="0 0 24 24"><path d="M4 6l16 0" /><path d="M4 12l16 0" /><path d="M4 18l16 0" /></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008" /></symbol>
+        <symbol id="i-school" viewBox="0 0 24 24"><path d="M22 9l-10 -4l-10 4l10 4l10 -4v6" /><path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4" /></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" /></symbol>
+        <symbol id="i-timeline" viewBox="0 0 24 24"><path d="M4 16l6 -7l5 5l5 -6" /><path d="M14 14a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /><path d="M9 9a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /><path d="M3 16a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /><path d="M19 8a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /></symbol>
+        <symbol id="i-topology-star-3" viewBox="0 0 24 24"><path d="M10 19a2 2 0 1 0 -4 0a2 2 0 0 0 4 0" /><path d="M18 5a2 2 0 1 0 -4 0a2 2 0 0 0 4 0" /><path d="M10 5a2 2 0 1 0 -4 0a2 2 0 0 0 4 0" /><path d="M6 12a2 2 0 1 0 -4 0a2 2 0 0 0 4 0" /><path d="M18 19a2 2 0 1 0 -4 0a2 2 0 0 0 4 0" /><path d="M14 12a2 2 0 1 0 -4 0a2 2 0 0 0 4 0" /><path d="M22 12a2 2 0 1 0 -4 0a2 2 0 0 0 4 0" /><path d="M6 12h4" /><path d="M14 12h4" /><path d="M15 7l-2 3" /><path d="M9 7l2 3" /><path d="M11 14l-2 3" /><path d="M13 14l2 3" /></symbol>
+        <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21l8 0" /><path d="M12 17l0 4" /><path d="M7 4l10 0" /><path d="M17 4v8a5 5 0 0 1 -10 0v-8" /><path d="M3 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M17 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /></symbol>
+        <symbol id="i-world" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /><path d="M3.6 9h16.8" /><path d="M3.6 15h16.8" /><path d="M11.5 3a17 17 0 0 0 0 18" /><path d="M12.5 3a17 17 0 0 1 0 18" /></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6l-12 12" /><path d="M6 6l12 12" /></symbol>
+    </svg>
+
     <script>
-    // ============================================================
-    // 中英文切换 (i18n) — zh/en 字典须与 HTML 中的 data-i18n 键保持一致
-    // ============================================================
-    var i18n = {
+    const i18n = {
         zh: {
-            // Nav
+            // Navigation
             'nav-about': '关于我',
             'nav-research': '科研工作',
             'nav-project': '项目经历',
@@ -785,52 +564,56 @@
             'nav-awards': '获奖荣誉',
             'nav-skills': '专业技能',
             'nav-contact': '联系方式',
+            'nav-title': '主导航',
+            'nav-menu': '导航菜单',
+            'nav-theme': '切换深色模式',
+            'nav-back': '返回顶部',
 
-            // Hero
-            'hero-identity': '计算机科学与技术 · 本科生',
+            // Profile
             'hero-affiliation': '华北电力大学 · 计算机学院',
+            'hero-identity': '计算机科学与技术 · 本科生',
+            'hero-kg': '知识图谱 (KG)',
+            'hero-tkg': '时序知识图谱 (TKG)',
             'btn-cv': '查看简历',
             'btn-email': '联系我',
-            'hero-note': '保研准备中 · 期待与导师联系 ↝',
-            'plate-origin': '华北电力大学',
-            'plate-status': '保研准备中',
-
-            // Hero nameplate (traits)
-            'sidecard-label': '个人特质',
-            'sidecard-hobby1': '喜欢画画',
-            'sidecard-hobby2': '热爱运动',
-            'sidecard-hobby3': '动手能力强',
-            'sidecard-hobby4': '爱钻研',
 
             // About
-            'overline-about': 'About',
             'about-heading': '关于我',
-            'about-p1': '我是<strong>华北电力大学</strong><strong>计算机科学与技术</strong>专业的本科生（GPA 90.70/100，专业排名 5/100），现正积极准备<strong>保研/夏令营</strong>申请，期待与有意向的导师建立联系，在计算机领域继续深造。',
-            'about-p2': '我本科期间的研究方向聚焦<strong>图像领域的持续学习</strong>——在科研期间阅读了许多经典文献，在老师的指导下受人类记忆机制启发，探索轻量级的抗灾难性遗忘方法，相关论文正在撰写中。',
-            'about-p3': '在工程实践方面，我具备扎实的编程基础（Python / C++ / JavaScript）和深度学习框架（PyTorch）使用经验，能够独立完成从数据处理、模型训练到系统部署的全流程开发。主导开发的"云视智盔"系统，通过引入动态形变感知重采样模块与改进损失函数，显著提升了复杂场景下的检测精度。',
+            'about-p1': '我是<strong>华北电力大学</strong>计算机科学与技术专业的本科生，目前的研究方向是<strong>知识图谱（KG）</strong>和<strong>时序知识图谱（TKG）</strong>。',
+            'about-p2': '此前，我在导师的指导下研究视觉模型的持续学习，探索如何减轻灾难性遗忘。在工程实践中，我主导开发了头盔佩戴检测系统“云视智盔”，也独立开发了拾序和 Paper Insight。',
+            'about-p3': '我正在准备保研和夏令营申请，期待与相关方向的导师交流。',
+            'about-personal': '学习之余，我喜欢画画、运动，也喜欢动手做些小项目。',
             'stat1-label': 'GPA',
             'stat2-label': '专业排名',
             'stat3-label': '荣誉奖项',
-            'about-note': '✎ 数据截至 2026.08 · 持续更新中',
+            'about-note': '数据截至 2026 年 8 月',
 
-            // Research
-            'overline-research': 'Research',
+            // Research interests
             'research-heading': '研究方向',
-            'research-cl-title': '持续学习',
-            'research-cl-desc': '研究视觉模型在连续任务流中的灾难性遗忘问题，主要聚焦 Class-IL 类增量学习设置，缓解稳定性-可塑性矛盾及灾难性遗忘问题。',
-            'research-od-title': '目标检测与 YOLO 改进',
-            'research-od-desc': '聚焦小目标、遮挡、运动模糊等复杂场景，改进 YOLO 系列检测器。主导开发的"云视智盔"系统引入动态形变感知上采样与 WIoU 损失，面向智慧交通实现高精度头盔检测。',
-            'research-dl-title': '深度学习与模型优化',
-            'research-dl-desc': '深入掌握卷积神经网络、Transformer 架构及 PyTorch 框架。研究方向涵盖模型轻量化设计、训练策略优化、损失函数重构，以及在噪声标注环境下的鲁棒性训练。',
-            'research-eng-title': '工程实践',
-            'research-eng-desc': '具备 Python / C++ / JavaScript 编程能力，能够独立完成从数据处理、模型训练到系统部署的全流程。课余自主开发待办事项 APP、论文阅读工具等，持续精进工程能力。',
+            'kg-title': '知识图谱',
+            'kg-summary': '以实体为节点、关系为边，用图结构组织相互关联的事实。',
+            'tkg-title': '时序知识图谱',
+            'tkg-summary': '在图谱中记录事实发生的时间，研究实体关系如何随时间变化。',
 
-            // Project 1
-            'overline-project': 'Projects',
+            // Research experience
+            'rw-heading': '科研经历',
+            'rw-title': 'TAPC · 类增量学习中的抗遗忘方法',
+            'rw-intro': '在视觉模型持续学习的课题中，我们提出了 <strong>Trace-Anchored Projector Consolidation (TAPC)</strong>。该方法借鉴人类记忆机制，使用预训练的 ResNet-18 或 ViT 提取特征，把每次梯度更新后的投影头参数视作一条“学习痕迹”。通过指数移动平均（EMA）定期聚合近期痕迹，形成锚点投影头，约束后续更新，减少模型在学习新任务时对旧知识的遗忘。',
+            'traces': '学习痕迹',
+            'anchor': '锚点投影头',
+            'rw-method-title': '方法框架',
+            'rw-result-title': '实验结果',
+            'rw-vs': '对比 IMCL (TNNLS\'25)',
+            'rw-method-caption': 'TAPC 投影头巩固机制',
+            'rw-result-caption': 'SplitCIFAR-10 / 100 与 Tiny-ImageNet 测试结果',
+
+            // Projects
             'project-heading': '项目经历',
             'project-badge': '重点项目',
             'project-name': '电动自行车骑行者头盔佩戴检测',
-            'project-subtitle': '基于 YOLO 的目标检测 — 面向智慧交通安全场景',
+            'project-subtitle': '基于 YOLO 的目标检测 · 智慧交通安全',
+            'project-summary': '面向真实交通监控场景，检测电动自行车骑行者是否佩戴头盔。针对小目标、遮挡与运动模糊，改进了上采样与损失函数，并结合目标跟踪和滑动窗口投票，减少连续画面中的标签闪烁。',
+            'project-demo': '云视智盔 · 头盔佩戴检测系统',
             'project-bg-title': '项目背景',
             'project-bg-text': '随着电动自行车在城市交通中的快速增长，头盔佩戴合规性已成为关键的交通安全问题。本项目开发了一套基于视觉的自动化检测系统，用于在真实交通场景中识别电动自行车骑行者是否正确佩戴头盔。',
             'project-ch-title': '研究挑战',
@@ -839,7 +622,6 @@
             'project-ch-blur': '<strong>运动模糊：</strong>快速行驶的电动车产生显著的运动模糊伪影。',
             'project-ch-complex': '<strong>复杂背景：</strong>密集的城市环境造成高度遮挡和杂乱背景干扰。',
             'project-ch-noisy': '<strong>噪声标注：</strong>真实场景数据集存在标签错误和边界框不一致等问题。',
-            'project-tech-title': '技术改进策略',
             'project-sys-title': '工程实现',
             'project-sys-text': '基于 Flask 搭建 Web 检测平台，支持视频上传、实时推理与检测结果可视化。系统提供直观的操作界面，用户可上传交通监控录像，系统自动生成带有检测框标注的可视化结果。',
             'project-result-title': '实验结果',
@@ -848,63 +630,57 @@
             'project-r-flops': '计算量',
             'project-r-award': '国家级三等奖',
             'project-r-award-label': '计算机设计大赛',
-            'project-repo-hint': '项目仓库',
-
-            // Project 2
+            'details': '项目详情',
+            'repo': '查看源码',
+            'project2-name': '“智行者”智能拐杖',
             'project2-badge': '省级大创',
             'project2-grade': '优秀结题',
-            'project2-name': '"智行者"智能拐杖 — 助力盲人出行',
             'project2-subtitle': '省级大学生创新创业项目 · 嵌入式 AI · 多传感器融合',
             'project2-bg-title': '项目背景',
             'project2-bg-text': '针对视障人士出行困难的社会问题，本项目设计了一款基于多传感器融合的智能拐杖系统，结合激光雷达、摄像头与超声波传感器，实现对周围环境的全方位感知与实时障碍物预警，旨在为盲人提供安全、可靠的出行辅助。',
-            'project2-tech-title': '技术方案',
             'project2-role-title': '我的工作',
             'project2-role-text': '负责系统硬件电路的设计与搭建，完成激光雷达的调试与参数配置，实现 LiDAR 与树莓派之间的数据通信，确保多传感器数据的稳定采集与融合处理。',
             'project2-result-title': '项目成果',
             'project2-result-text': '系统在 0.5m / 1m / 1.5m 三档距离下完成前方、左前、右前三个方向的障碍物检测与语音提醒，可识别凳子、车辆、行人等目标，并集成 GPS 定位监护。项目获评省级大学生创新创业训练计划项目，以<strong>优秀等级结题</strong>。',
             'project2-aside-caption': '"智行者"智能拐杖',
+            'project2-summary': '为视障人士设计的出行辅助设备，融合激光雷达、摄像头和超声波测距，实现障碍物检测与语音提醒。我负责硬件电路设计、激光雷达调试以及与树莓派的数据通信。',
 
-            // Research Work (TAPC)
-            'overline-rw': 'Research Work',
-            'rw-heading': '当前科研工作',
-            'rw-intro': '本项目针对类增量学习（Class-IL）设置下的灾难性遗忘问题，提出 <strong>Trace-Anchored Projector Consolidation (TAPC)</strong>——一种受人类记忆机制启发的轻量化抗遗忘方法。以预训练 ResNet-18 / ViT 为骨干获取稳定视觉特征，将每次梯度更新后的投影头参数状态视为一条"学习痕迹"，通过 EMA 周期性聚合近期痕迹形成 Anchor Projector，约束后续投影头更新，在保持新任务学习能力的同时显著减少旧知识遗忘。',
-            'rw-method-title': '方法框架',
-            'rw-method-caption': 'TAPC：基于学习痕迹的投影头巩固机制',
-            'rw-result-title': '实验结果',
-            'rw-vs': '对比 IMCL (TNNLS\'25)',
-            'rw-result-fig-title': '结果可视化',
-            'rw-result-caption': '在 SplitCIFAR-10 / 100 及 Tiny-ImageNet 上，TAPC 相较最新方法显著提升准确率',
+            // Dayloom
+            'project4-name': '拾序 · Dayloom',
+            'project4-subtitle': '学习与生活管理 · Windows / Android',
+            'project4-desc-text': '我用 Flutter 独立开发了拾序，把待办、课表和番茄钟放在一起。用户可以从 Excel 导入课表，切换到沉浸模式专注学习，再通过周回顾查看时间分配。',
+            'project4-desc-text2': '环境模式随时间和天气切换背景，也可切回纸面模式。应用支持记录训练、饮食与消费，用户可以选择向 AI 助手分享哪些数据来获取建议。',
+            'dayloom-focus': '沉浸专注',
+            'dayloom-home': '桌面首页 · 夜间场景',
+            'dayloom-plan': '每周课程表',
+            'dayloom-review': '学习周回顾',
+            'dayloom-mobile': 'Android 手机端',
 
-            // Project 3: Todo APP
-            'project3-badge': '个人项目',
-            'project4-name': 'Todo APP — 待办事项应用',
-            'project4-subtitle': '个人项目 · Windows / Android 双端 · 全栈独立开发',
-            'project4-desc-title': '项目简介',
-            'project4-desc-text': '一款集成<strong>目标打卡、日程管理、智能课程表与备忘录</strong>的全能待办应用，支持 Windows 与 Android 双平台运行。结合奖励反馈机制（热力图统计、连续打卡里程碑、撒花庆祝与音效提示），让学习与生活管理更高效有趣。',
-            'project4-desc-text2': '支持从 Excel 一键导入教务系统课程表、Android 端桌面小组件、每日/一次性任务分类管理等实用功能。从产品设计、界面交互到双端打包发布全程独立完成，全面锻炼了全栈工程与产品思维。',
-            'project4-aside-caption': 'Todo APP 界面',
-
-            // Project 5: Paper Insight
-            'project5-badge': '个人项目',
-            'project5-name': 'Paper Insight — 论文阅读工具',
-            'project5-subtitle': '个人项目 · 桌面端 · AI 辅助科研阅读',
-            'project5-desc-title': '项目简介',
+            // Paper Insight
+            'project5-name': 'Paper Insight',
+            'project5-subtitle': '论文阅读助手 · 桌面端',
             'project5-desc-text': '一款面向科研人员的<strong>本地学术论文阅读助手</strong>，导入 PDF 即可获得 AI 精读报告、双语对照翻译、划词翻译、Markdown 笔记、生词本与 AI 多轮问答。所有数据保存在本地，兼顾效率与隐私。',
-            'project5-desc-text2': '支持树形文献库管理、按分类/年份筛选、Doc2X 高精度解析、双语翻译导出为中文 PDF 等功能，并兼容 DeepSeek / OpenAI / 通义千问等多种 AI 接口。项目源于自身科研阅读痛点，独立完成从需求分析、架构设计到全功能实现。',
-            'project5-gallery-hint': '滑动查看 →',
+            'project5-desc-text2': '我从自己的阅读需求出发，独立完成了设计与开发。工具支持树形文献库、按分类和年份筛选、Doc2X 解析与中文 PDF 导出，兼容 DeepSeek、OpenAI 和通义千问等接口。',
+            'paper-read': '论文精读与翻译',
+            'paper-library': '文献库',
+            'paper-bilingual': '双语对照阅读',
+
+            // Image viewer
+            'prev': '上一张',
+            'next': '下一张',
+            'close': '关闭大图',
+            'zoom': '放大图片',
+            'viewer': '图片预览',
 
             // Publications
-            'overline-pub': 'Publications',
             'pub-heading': '论文成果',
             'pub1-title': 'Trace-Anchored Projector Consolidation: A Lightweight Approach to Class-Incremental Learning',
-            'pub1-authors': '<strong>Qiang Wang, Jialun Ren, Zijian Zhao, Shuang Wei</strong> ',
-            'pub1-venue': '撰写中，2026.',
-            'pub-stamp': '撰写中',
+            'pub1-authors': 'Qiang Wang, <strong>Jialun Ren</strong>, Zijian Zhao, Shuang Wei',
+            'pub1-venue': '撰写中 · 2026',
 
-            // Awards
-            'overline-awards': 'Honors',
+            // Honors
             'awards-heading': '获奖荣誉',
-            'awards-note': '✎ 共 10+ 项荣誉 · 以上为代表性奖项',
+            'awards-note': '以上为代表性奖项，共获 10 余项荣誉。',
             'award-cdc-title': '中国大学生计算机设计大赛 国家级三等奖',
             'award-cdc-desc': '国家级 · "云视智盔"',
             'award-math16-title': '第十六届全国大学生数学竞赛一等奖',
@@ -921,7 +697,6 @@
             'award-smartcar-title': '华北电力大学智能车竞赛三等奖',
 
             // Skills
-            'overline-skills': 'Skills',
             'skills-heading': '专业技能',
             'skills-prog': '编程语言',
             'skills-frame': '框架与库',
@@ -929,22 +704,18 @@
             'skills-research': '研究技能',
 
             // Contact
-            'overline-contact': 'Contact',
             'contact-heading': '联系方式',
             'contact-intro': '欢迎学术交流与合作探讨，期待与您联系！',
             'contact-big': '聊聊研究，<br>也聊聊别的。',
-            'contact-note': '✉ 邮件 24 小时内回复',
+            'contact-note': '邮件通常在 24 小时内回复。',
             'contact-email': '邮箱',
             'contact-homepage': '个人主页',
             'contact-cv': '简历',
-            'contact-cv-desc': '下载 PDF',
-
-            // Footer
+            'contact-cv-desc': '查看 PDF',
             'footer-text': '&copy; 2026 Jialun Ren. Powered by GitHub Pages.'
         },
-
         en: {
-            // Nav
+            // Navigation
             'nav-about': 'About',
             'nav-research': 'Research',
             'nav-project': 'Projects',
@@ -952,52 +723,56 @@
             'nav-awards': 'Awards',
             'nav-skills': 'Skills',
             'nav-contact': 'Contact',
+            'nav-title': 'Main navigation',
+            'nav-menu': 'Navigation menu',
+            'nav-theme': 'Toggle dark mode',
+            'nav-back': 'Back to top',
 
-            // Hero
-            'hero-identity': 'Undergraduate, Computer Science and Technology',
+            // Profile
             'hero-affiliation': 'School of Computer Science, NCEPU',
+            'hero-identity': 'Undergraduate in Computer Science and Technology',
+            'hero-kg': 'Knowledge Graphs (KG)',
+            'hero-tkg': 'Temporal Knowledge Graphs (TKG)',
             'btn-cv': 'View CV',
             'btn-email': 'Email Me',
-            'hero-note': 'Open to connecting with advisors ↝',
-            'plate-origin': 'NCEPU',
-            'plate-status': 'Seeking Advisor',
-
-            // Hero nameplate (traits)
-            'sidecard-label': 'About Me',
-            'sidecard-hobby1': 'Painting',
-            'sidecard-hobby2': 'Sports',
-            'sidecard-hobby3': 'Hands-on',
-            'sidecard-hobby4': 'Curious & Driven',
 
             // About
-            'overline-about': 'About',
             'about-heading': 'About Me',
-            'about-p1': 'I am an undergraduate student majoring in <strong>Computer Science and Technology</strong> at <strong>North China Electric Power University</strong> (GPA 90.70/100, ranked 5/100). I am actively preparing for graduate school applications and look forward to connecting with prospective advisors.',
-            'about-p2': 'My research focuses on <strong>continual learning for visual models</strong>. Guided by my advisor and inspired by human memory mechanisms, I explore lightweight approaches to mitigate catastrophic forgetting. A related paper is currently in preparation.',
-            'about-p3': 'On the engineering side, I have solid programming skills (Python / C++ / JavaScript) and hands-on experience with PyTorch, and I can independently handle the full pipeline from data processing and model training to deployment. The helmet-detection system I led improves accuracy in complex traffic scenes via a dynamic deformation-aware resampling module and an improved loss function.',
+            'about-p1': 'I study Computer Science and Technology at <strong>North China Electric Power University</strong>. My current research interests are <strong>knowledge graphs (KG)</strong> and <strong>temporal knowledge graphs (TKG)</strong>.',
+            'about-p2': 'My previous work explored ways to mitigate catastrophic forgetting in visual models. I also led the development of a helmet detection system and built two personal projects, Dayloom and Paper Insight.',
+            'about-p3': 'I am preparing for graduate school applications and would welcome the chance to speak with prospective advisors.',
+            'about-personal': 'Outside my studies, I enjoy painting, sports and hands-on projects.',
             'stat1-label': 'GPA',
             'stat2-label': 'Major Rank',
-            'stat3-label': 'Honors & Awards',
-            'about-note': '✎ As of Aug 2026 · updating',
+            'stat3-label': 'Honors',
+            'about-note': 'As of August 2026',
 
-            // Research
-            'overline-research': 'Research',
+            // Research interests
             'research-heading': 'Research Interests',
-            'research-cl-title': 'Continual Learning',
-            'research-cl-desc': 'Investigating catastrophic forgetting of visual models over sequential task streams, mainly under the Class-IL setting, to alleviate the stability-plasticity dilemma.',
-            'research-od-title': 'Object Detection & YOLO',
-            'research-od-desc': 'Improving YOLO-series detectors for challenging scenes with small objects, occlusion and motion blur. The helmet-detection system I led introduces DySample upsampling and WIoU loss for intelligent transportation.',
-            'research-dl-title': 'Deep Learning & Model Optimization',
-            'research-dl-desc': 'Solid grasp of CNNs, Transformer architectures and PyTorch. Interests include lightweight model design, training strategies, loss redesign, and robust training under noisy annotations.',
-            'research-eng-title': 'Engineering Practice',
-            'research-eng-desc': 'Proficient in Python / C++ / JavaScript, able to independently complete the full pipeline from data processing and model training to deployment. I also build side projects such as a to-do app and a paper-reading tool.',
+            'kg-title': 'Knowledge Graphs',
+            'kg-summary': 'Organizing facts as a graph, with entities as nodes and relationships as edges.',
+            'tkg-title': 'Temporal Knowledge Graphs',
+            'tkg-summary': 'Adding temporal information to facts to study how relationships between entities change over time.',
 
-            // Project 1
-            'overline-project': 'Projects',
+            // Research experience
+            'rw-heading': 'Research Experience',
+            'rw-title': 'TAPC for Class-Incremental Learning',
+            'rw-intro': 'In our work on continual learning for visual models, we proposed <strong>Trace-Anchored Projector Consolidation (TAPC)</strong>. Inspired by human memory, TAPC uses a pretrained ResNet-18 or ViT to extract visual features and treats each updated projector state as a learning trace. An exponential moving average (EMA) periodically consolidates recent traces into an anchor projector. The anchor constrains subsequent updates to reduce forgetting as the model learns new tasks.',
+            'traces': 'Learning traces',
+            'anchor': 'Anchor projector',
+            'rw-method-title': 'Method Framework',
+            'rw-result-title': 'Results',
+            'rw-vs': 'vs IMCL (TNNLS\'25)',
+            'rw-method-caption': 'TAPC projector consolidation',
+            'rw-result-caption': 'Results on SplitCIFAR-10 / 100 and Tiny-ImageNet',
+
+            // Projects
             'project-heading': 'Selected Projects',
             'project-badge': 'Featured',
             'project-name': 'Helmet-Wearing Detection for E-Bike Riders',
             'project-subtitle': 'YOLO-based Object Detection for Intelligent Traffic Safety',
+            'project-summary': 'The system checks helmet use in traffic footage. Improved upsampling and loss functions address small objects, occlusion and motion blur. Tracking and sliding-window voting reduce label flicker across frames.',
+            'project-demo': 'Helmet detection dashboard',
             'project-bg-title': 'Background',
             'project-bg-text': 'With the rapid growth of e-bikes in urban traffic, helmet compliance has become a critical safety issue. This project builds a vision-based system that automatically detects whether e-bike riders wear helmets in real-world traffic scenes.',
             'project-ch-title': 'Challenges',
@@ -1006,7 +781,6 @@
             'project-ch-blur': '<strong>Motion blur:</strong> fast-moving e-bikes introduce significant blur artifacts.',
             'project-ch-complex': '<strong>Complex backgrounds:</strong> dense urban scenes bring heavy occlusion and clutter.',
             'project-ch-noisy': '<strong>Noisy annotations:</strong> real-world datasets contain label errors and inconsistent boxes.',
-            'project-tech-title': 'Technical Improvements',
             'project-sys-title': 'System Implementation',
             'project-sys-text': 'A Flask-based web platform supporting video upload, real-time inference and result visualization. Users can upload traffic footage and the system renders annotated detection results automatically.',
             'project-result-title': 'Results',
@@ -1015,63 +789,57 @@
             'project-r-flops': 'Compute',
             'project-r-award': 'National 3rd',
             'project-r-award-label': 'Comp. Design Contest',
-            'project-repo-hint': 'Repository',
-
-            // Project 2
+            'details': 'Project details',
+            'repo': 'Source code',
+            'project2-name': '"Smart Walker" Intelligent Cane',
             'project2-badge': 'Provincial Project',
             'project2-grade': 'Excellent',
-            'project2-name': '"Smart Walker" Intelligent Cane',
             'project2-subtitle': 'Provincial Innovation & Entrepreneurship Project · Embedded AI · Multi-Sensor Fusion',
             'project2-bg-title': 'Background',
             'project2-bg-text': 'To address mobility difficulties faced by the visually impaired, this project designs an intelligent cane based on multi-sensor fusion, combining LiDAR, camera and ultrasonic sensors for omnidirectional perception and real-time obstacle alerts.',
-            'project2-tech-title': 'Technical Approach',
             'project2-role-title': 'My Contributions',
             'project2-role-text': 'Designed and built the hardware circuits, completed LiDAR debugging and parameter configuration, and established data communication between the LiDAR and the Raspberry Pi, ensuring stable multi-sensor data acquisition and fusion.',
             'project2-result-title': 'Outcomes',
             'project2-result-text': 'The system performs obstacle detection and voice alerts across three distance thresholds (0.5m / 1m / 1.5m) and three directions (front, front-left, front-right), recognizing targets such as chairs, vehicles and pedestrians, with integrated GPS positioning. Rated as a Provincial Innovation & Entrepreneurship Training Program, completed with an <strong>Excellent grade</strong>.',
             'project2-aside-caption': '"Smart Walker" Cane',
+            'project2-summary': 'An assistive cane combining LiDAR, a camera and ultrasonic ranging to detect obstacles and give spoken alerts. I designed the circuits, configured the LiDAR and connected it to a Raspberry Pi.',
 
-            // Research Work (TAPC)
-            'overline-rw': 'Research Work',
-            'rw-heading': 'Current Research',
-            'rw-intro': 'Targeting catastrophic forgetting under the Class-Incremental Learning (Class-IL) setting, this work proposes <strong>Trace-Anchored Projector Consolidation (TAPC)</strong> — a lightweight anti-forgetting method inspired by human memory. Using pretrained ResNet-18 / ViT backbones for stable visual features, each post-gradient projector state is treated as a learning "trace". EMA periodically aggregates recent traces into an Anchor Projector that constrains subsequent projector updates, significantly reducing old-knowledge forgetting while preserving new-task learning.',
-            'rw-method-title': 'Method Framework',
-            'rw-method-caption': 'TAPC: trace-anchored projector consolidation',
-            'rw-result-title': 'Results',
-            'rw-vs': 'vs IMCL (TNNLS\'25)',
-            'rw-result-fig-title': 'Results Visualization',
-            'rw-result-caption': 'On SplitCIFAR-10 / 100 and Tiny-ImageNet, TAPC significantly improves accuracy over recent methods',
+            // Dayloom
+            'project4-name': 'Dayloom',
+            'project4-subtitle': 'Study and daily planning for Windows and Android',
+            'project4-desc-text': 'I built Dayloom with Flutter to bring tasks, class schedules and a Pomodoro timer together. Students can import timetables from Excel, work in an immersive focus mode and review how they spent the week.',
+            'project4-desc-text2': 'Ambient scenes change with the time and weather, with a paper theme as an alternative. The app also tracks workouts, meals and expenses. Users choose which data to share with the AI assistant for suggestions.',
+            'dayloom-focus': 'Immersive focus',
+            'dayloom-home': 'Desktop home at night',
+            'dayloom-plan': 'Weekly timetable',
+            'dayloom-review': 'Weekly review',
+            'dayloom-mobile': 'Android app',
 
-            // Project 3: Todo APP
-            'project3-badge': 'Side Project',
-            'project4-name': 'Todo APP',
-            'project4-subtitle': 'Side Project · Windows & Android · Full-Stack Solo Build',
-            'project4-desc-title': 'Overview',
-            'project4-desc-text': 'An all-in-one productivity app combining <strong>habit check-ins, schedule management, a smart timetable and a memo</strong>, running on both Windows and Android. Reward feedback (GitHub-style heatmap, streak milestones, confetti and sound effects) keeps daily planning engaging and fun.',
-            'project4-desc-text2': 'Practical features include one-click Excel import of the academic timetable, an Android home-screen widget, and separate daily / one-time task management. Built end-to-end solo — from product design and UX to cross-platform packaging and release — fully exercising full-stack engineering and product thinking.',
-            'project4-aside-caption': 'Todo APP Interface',
-
-            // Project 5: Paper Insight
-            'project5-badge': 'Side Project',
+            // Paper Insight
             'project5-name': 'Paper Insight',
-            'project5-subtitle': 'Side Project · Desktop · AI-Assisted Research Reading',
-            'project5-desc-title': 'Overview',
-            'project5-desc-text': 'A <strong>local academic paper reading assistant</strong> for researchers. Import a PDF to get an AI close-reading report, bilingual side-by-side translation, in-text word translation, Markdown notes, a vocabulary book and multi-turn AI Q&A — all stored locally for both efficiency and privacy.',
-            'project5-desc-text2': 'Features a tree-structured library with category / year filters, high-precision Doc2X parsing, and bilingual-translation export to a Chinese PDF. Compatible with DeepSeek, OpenAI, Qwen and other AI backends. Born from my own research-reading pain points, built solo from requirements analysis and architecture to full implementation.',
-            'project5-gallery-hint': 'Swipe →',
+            'project5-subtitle': 'AI-assisted paper reading for desktop',
+            'project5-desc-text': 'A <strong>local academic paper reading assistant</strong> for researchers. Import a PDF to get an AI close-reading report, bilingual side-by-side translation, in-text word translation, Markdown notes, a vocabulary book and multi-turn AI Q&A. Data is stored locally for both efficiency and privacy.',
+            'project5-desc-text2': 'I designed and built the app for my own research workflow. It supports a hierarchical library, filters by category and year, Doc2X parsing and Chinese PDF export, with DeepSeek, OpenAI and Qwen integrations.',
+            'paper-read': 'Paper analysis and translation',
+            'paper-library': 'Paper library',
+            'paper-bilingual': 'Bilingual reading',
+
+            // Image viewer
+            'prev': 'Previous image',
+            'next': 'Next image',
+            'close': 'Close image',
+            'zoom': 'Zoom image',
+            'viewer': 'Image preview',
 
             // Publications
-            'overline-pub': 'Publications',
             'pub-heading': 'Publications',
             'pub1-title': 'Trace-Anchored Projector Consolidation: A Lightweight Approach to Class-Incremental Learning',
-            'pub1-authors': '<strong>Jialun Ren</strong>, et al.',
-            'pub1-venue': 'In preparation, 2026.',
-            'pub-stamp': 'IN PREP.',
+            'pub1-authors': 'Qiang Wang, <strong>Jialun Ren</strong>, Zijian Zhao, Shuang Wei',
+            'pub1-venue': 'In preparation · 2026',
 
-            // Awards
-            'overline-awards': 'Honors',
+            // Honors
             'awards-heading': 'Awards & Honors',
-            'awards-note': '✎ 10+ honors in total · selected highlights',
+            'awards-note': 'Selected highlights from more than ten honors.',
             'award-cdc-title': '3rd Prize (National), China Collegiate Computing Contest',
             'award-cdc-desc': 'National · "Helmet Vision"',
             'award-math16-title': '1st Prize, 16th Chinese Mathematical Competition (CMC)',
@@ -1088,7 +856,6 @@
             'award-smartcar-title': '3rd Prize, NCEPU Smart Car Competition',
 
             // Skills
-            'overline-skills': 'Skills',
             'skills-heading': 'Skills',
             'skills-prog': 'Programming',
             'skills-frame': 'Frameworks & Libraries',
@@ -1096,154 +863,18 @@
             'skills-research': 'Research',
 
             // Contact
-            'overline-contact': 'Contact',
             'contact-heading': 'Contact',
             'contact-intro': 'I am always open to academic collaboration and research discussions. Feel free to reach out!',
             'contact-big': 'Let\'s talk research,<br>and everything else.',
-            'contact-note': '✉ Replies within 24 hours',
+            'contact-note': 'I usually reply within 24 hours.',
             'contact-email': 'Email',
             'contact-homepage': 'Homepage',
             'contact-cv': 'CV / Resume',
-            'contact-cv-desc': 'Download PDF',
-
-            // Footer
+            'contact-cv-desc': 'View PDF',
             'footer-text': '&copy; 2026 Jialun Ren. Powered by GitHub Pages.'
         }
     };
-
-    var currentLang = localStorage.getItem('lang') || 'zh';
-
-    function setLanguage(lang) {
-        currentLang = lang;
-        localStorage.setItem('lang', lang);
-
-        document.documentElement.lang = (lang === 'zh') ? 'zh-CN' : 'en';
-        document.title = (lang === 'zh') ? '任佳伦 | 个人主页' : 'Jialun Ren | Personal Homepage';
-
-        document.querySelectorAll('[data-i18n]').forEach(function(el) {
-            var key = el.getAttribute('data-i18n');
-            if (i18n[lang] && i18n[lang][key] !== undefined) {
-                el.innerHTML = i18n[lang][key];
-            }
-        });
-
-        document.getElementById('lang-toggle').classList.toggle('lang-en-active', lang === 'en');
-    }
-
-    document.getElementById('lang-toggle').addEventListener('click', function() {
-        setLanguage(currentLang === 'zh' ? 'en' : 'zh');
-    });
-
-    // Normalize initial content from the dictionary
-    setLanguage(currentLang);
-
-    // ---- Mobile menu ----
-    var menuToggle = document.getElementById('menu-toggle');
-    var navLinks = document.getElementById('nav-links');
-
-    menuToggle.addEventListener('click', function() {
-        navLinks.classList.toggle('open');
-        menuToggle.classList.toggle('open');
-    });
-
-    navLinks.querySelectorAll('a').forEach(function(link) {
-        link.addEventListener('click', function() {
-            navLinks.classList.remove('open');
-            menuToggle.classList.remove('open');
-        });
-    });
-
-    // ---- Scroll progress trace ----
-    var progress = document.getElementById('progress');
-    var navbar = document.getElementById('navbar');
-    var backToTop = document.getElementById('back-to-top');
-
-    window.addEventListener('scroll', function() {
-        var h = document.documentElement;
-        var max = h.scrollHeight - h.clientHeight;
-        progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
-        navbar.classList.toggle('scrolled', window.scrollY > 24);
-        backToTop.classList.toggle('visible', window.scrollY > 600);
-    }, { passive: true });
-
-    backToTop.addEventListener('click', function() {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    // ---- Anchor rail (traces) ----
-    var railIds = ['hero', 'about', 'research', 'research-work', 'project', 'publications', 'awards', 'skills', 'contact'];
-    var rail = document.getElementById('rail');
-    railIds.forEach(function(id) {
-        var b = document.createElement('button');
-        b.className = 'rail-dot';
-        b.setAttribute('data-target', id);
-        b.setAttribute('aria-label', id);
-        b.title = id;
-        b.addEventListener('click', function() {
-            var el = document.getElementById(id);
-            if (el) el.scrollIntoView({ behavior: 'smooth' });
-        });
-        rail.appendChild(b);
-    });
-
-    // ---- Scroll reveal ----
-    var revealObserver = new IntersectionObserver(function(entries) {
-        entries.forEach(function(entry) {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                revealObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll('.reveal').forEach(function(el) {
-        revealObserver.observe(el);
-    });
-
-    // ---- Active nav link + rail dot highlighting ----
-    var sections = document.querySelectorAll('section[id], header[id]');
-    var navAnchors = document.querySelectorAll('.nav-links a');
-    var railDots = rail.querySelectorAll('.rail-dot');
-
-    var navObserver = new IntersectionObserver(function(entries) {
-        entries.forEach(function(entry) {
-            if (entry.isIntersecting) {
-                var id = entry.target.getAttribute('id');
-                navAnchors.forEach(function(a) {
-                    a.classList.toggle('active', a.getAttribute('href') === '#' + id);
-                });
-                railDots.forEach(function(d) {
-                    d.classList.toggle('active', d.getAttribute('data-target') === id);
-                });
-            }
-        });
-    }, { rootMargin: '-40% 0px -55% 0px' });
-
-    sections.forEach(function(sec) { navObserver.observe(sec); });
-
-    // ---- TAPC trace diagram animation ----
-    var traceDemo = document.getElementById('trace-demo');
-    if (traceDemo) {
-        var tdObserver = new IntersectionObserver(function(entries) {
-            if (entries[0].isIntersecting) {
-                traceDemo.classList.add('in-view');
-                tdObserver.disconnect();
-            }
-        }, { threshold: 0.4 });
-        tdObserver.observe(traceDemo);
-    }
-
-    // ---- Filmstrip frame counter ----
-    var filmstrip = document.getElementById('filmstrip');
-    if (filmstrip) {
-        filmstrip.addEventListener('scroll', function() {
-            var first = filmstrip.querySelector('img');
-            var step = first ? first.getBoundingClientRect().width + 10 : 1;
-            var idx = Math.min(3, Math.max(1, Math.round(filmstrip.scrollLeft / step) + 1));
-            document.getElementById('film-idx').textContent = String(idx).padStart(2, '0');
-        }, { passive: true });
-    }
     </script>
-
+    <script src="script.js"></script>
 </body>
 </html>

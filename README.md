@@ -1,80 +1,34 @@
-# Jialun Ren - Academic Personal Homepage
+# Jialun Ren · Academic homepage
 
-A bilingual (Chinese / English) static academic personal homepage for graduate school applications (保研/夏令营), designed for GitHub Pages deployment.
+A bilingual academic homepage for 任佳伦 (Jialun Ren), an undergraduate at North China Electric Power University. The current research interests are knowledge graphs (KG) and temporal knowledge graphs (TKG). A separate section presents the TAPC work on continual learning.
 
-## Design Concept — "Traces & Anchors" (学习痕迹)
+## Preview and deployment
 
-The visual identity grows out of the owner's own research (TAPC): every gradient update leaves a "learning trace", and EMA consolidates traces into an **anchor**. The page turns that metaphor into a design language:
+Open `index.html` in a browser. The page uses plain HTML, CSS and JavaScript. All images, fonts and icons are local. No package installation or build step is needed.
 
-- **Engineering-drawing (blueprint) aesthetic** — drafting grid, Prussian-blue ink lines, corner ticks, dimension annotations (R 120 / φ 250), plate numbers and a drawing title block in the footer
-- **Red-pencil annotations** — handwritten notes, a name seal, stamps, and `+` bullets, creating tension between machine drawing and human hand
-- **Trace animations** — the hero name has converging echo layers; dotted trace lines flow into an anchor in the hero and TAPC section; a fixed left rail lights up anchors as you scroll
+For GitHub Pages, serve `index.html`, `style.css`, `script.js` and the entire `assets/` directory from the same root. The local preview folder `.shots/` is ignored by Git.
 
 ## Features
 
-- **Bilingual** — One-click toggle between Chinese and English, language preference saved automatically
-- **Single-page design** — 9 sections: Hero, About, Research, Project, Publications, Awards, Skills, Contact, Footer
-- **Responsive** — Desktop, tablet, and mobile layouts
-- **Zero dependencies** — Pure HTML + CSS + vanilla JavaScript, no build tools required
-- **Fonts** — Google Fonts: Fraunces + Noto Serif SC (display), Inter (body), JetBrains Mono (technical annotations), Long Cang (handwritten notes)
+- The opening illustration uses nodes and curved paths inspired by temporal knowledge graphs. It sits beside the profile on desktop and below the links on mobile. The page follows the system color scheme until the visitor selects a theme.
+- Chinese is the default language. The language and theme controls remember preferences when browser storage is available.
+- The research diagrams and project images open in a viewer. Click or tap an image again to enlarge it. Use the arrow buttons or keyboard arrow keys to change images and Escape to close.
+- The [Dayloom](https://github.com/RJL816/TODOAPP) and [Paper Insight](https://github.com/RJL816/PaperInsight) galleries support horizontal swiping. The five Dayloom screenshots come from the project's `images/` directory.
 
-## Project Structure
+## Maintenance
 
-```
-.
-├── index.html    # Main page with i18n logic
-├── style.css     # Stylesheet
-├── assets/       # Static assets (create this folder)
-│   ├── cv.pdf    # Your CV / Resume
-│   └── avatar.jpg # Your profile photo (optional)
-└── README.md
-```
+- Update the Chinese fallback markup and the corresponding `zh` and `en` strings in `index.html` together. The `data-i18n`, `data-alt` and `data-label` attributes reference text, image descriptions and accessible labels.
+- Keep the section IDs stable so existing bookmarks work. The research navigation link includes both `#research` and `#research-work`.
+- Replace `assets/cv.pdf` and update the version query on both CV links when the résumé changes.
+- To add a screenshot, place the file in `assets/` and copy a `.preview` link inside the relevant `.slides` element. Update the image dimensions, accessible description and fallback counter. The script reads the gallery length from the markup.
+- Theme colors, font stacks and layout spacing are defined in `style.css`. The Chinese display font is a subset of Noto Serif SC for the current headings. Other characters fall back to local serif fonts.
 
-## Quick Start
+## Credits
 
-1. Create a new GitHub repository named **`RJL816.github.io`**
-2. Clone the repository to your local machine
-3. Copy all files from this project into the repository
-4. Replace placeholder information (search for `TODO`)
-5. Commit and push to GitHub
-6. Your site will be live at `https://RJL816.github.io` within a few minutes
-
-## Customization
-
-### Replace Placeholder Information
-
-Search the codebase for `TODO` and replace all occurrences with your actual information.
-
-### Language Switching
-
-The page defaults to Chinese. Click the **中 / EN** toggle in the top navigation bar to switch to English. Your language preference is saved in the browser's `localStorage` and persists across visits.
-
-To modify or add translations, edit the `i18n` object in the `<script>` section at the bottom of `index.html`. Each language (`zh` / `en`) contains key-value pairs mapping `data-i18n` attribute values to display text.
-
-### Add Your Profile Photo
-
-1. Place a square photo named `avatar.jpg` in the `assets/` folder
-2. In `index.html`, find the `.hero-avatar-placeholder` div and replace it with the commented-out `<img>` tag above it
-
-### Add Your CV
-
-Place your CV/Resume PDF at `assets/cv.pdf`.
-
-### Add Publications
-
-In `index.html`, find the `<!-- TODO: 添加更多论文 -->` comment and add additional publication entries. Remember to add corresponding i18n keys in both `zh` and `en` dictionaries.
-
-## Tech Stack
-
-- HTML5 (semantic elements)
-- CSS3 (custom properties, flexbox, grid, responsive)
-- Vanilla JavaScript (i18n, smooth scroll, mobile menu)
-- No frameworks, no build tools, no npm
+The abstract illustration in `assets/graph-traces.webp` was generated for this page. The avatar, CV, project images and research figures belong to their respective owners. The local fonts use the SIL Open Font License. See [Noto Serif SC](assets/fonts/OFL-Serif-SC.txt) and [Allura](assets/fonts/OFL-Allura.txt). The inline symbols use [Tabler Icons](assets/LICENSE-Tabler.txt) and the original GitHub mark.
 
 ## License
 
-Feel free to use and modify for your personal academic homepage.
-
----
+Feel free to use and modify the code for your personal academic homepage.
 
 © 2026 Jialun Ren. Powered by GitHub Pages.
